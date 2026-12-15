@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn competitive programming and fullstack web development with PlainSpeak, readable pseudocode designed to be easier to follow than JavaScript.">
+  <title>PlainSpeak — Competitive programming and fullstack web development</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332d;
+      --muted: #58716a;
+      --paper: #f5f8f3;
+      --surface: #ffffff;
+      --line: #dce8df;
+      --green: #176b52;
+      --green-dark: #10513f;
+      --mint: #e4f2e9;
+      --code: #172a26;
+      --code-ink: #e6f4eb;
+      --gold: #f2c66d;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--green-dark); }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap, main, footer {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--green-dark);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    nav a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible {
+      background: var(--mint);
+      outline: none;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h2, h3, p { margin-top: 0; }
+
+    .section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p, .muted { color: var(--muted); }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      color: var(--green-dark);
+      font-size: 1.08rem;
+    }
+
+    .word {
+      padding: 11px 0;
+      border-top: 1px solid #edf2ee;
+    }
+
+    .word:first-of-type { border-top: 0; padding-top: 0; }
+
+    .word code, .inline-code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.93em;
+      font-weight: 700;
+    }
+
+    .word p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .rule-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--green);
+      border-radius: 0 9px 9px 0;
+      background: var(--mint);
+    }
+
+    .example-code {
+      overflow-x: auto;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--code);
+      color: var(--code-ink);
+      font: 0.91rem/1.7 Consolas, "Courier New", monospace;
+      tab-size: 2;
+    }
+
+    .example-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .example {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .example h3 { margin-bottom: 4px; }
+    .example p { margin-bottom: 14px; color: var(--muted); }
+    .example-code { margin: 0; white-space: pre; }
+    .example-output {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 7px 7px 0;
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .example p.example-output { margin: 12px 0 0; color: var(--ink); }
+    .output-preview {
+      margin: 18px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .output-preview img { display: block; width: 100%; height: auto; }
+    .output-preview figcaption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 24px 0 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .vocab-grid { grid-template-columns: 1fr; }
+      .nav-wrap { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      nav { gap: 2px; }
+      nav a { padding: 7px 9px; }
+      .section { padding: 42px 0; }
+    }
+
+    .topic-subsection { padding-top: 24px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#" aria-label="PlainSpeak home">PlainSpeak</a>
+      <nav aria-label="Main navigation">
+        <a href="#competitive-programming">Competitive Programming</a>
+        <a href="#fullstack-web-development">Fullstack Web Development</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="competitive-programming" aria-labelledby="competitive-programming-title">
+      <div class="section-heading">
+        <div class="eyebrow">01 · Solve problems</div>
+        <h2 id="competitive-programming-title">Competitive Programming with PlainSpeak</h2>
+        <p>Learn to solve programming problems step by step: read input, store and process values, make decisions, repeat operations, and return results. Then practice common patterns such as searching, sorting, and recursion using PlainSpeak algorithms.</p>
+      </div>
+
+      <div class="vocab-grid">
+        <article class="card">
+          <h3>Values and input/output</h3>
+          <div class="word"><code>score = 10</code><p>Create or change a value. No declaration needed.</p></div>
+          <div class="word"><code>score += 1</code>, <code>score -= 1</code><p>Increase or decrease a number.</p></div>
+          <div class="word"><code>ask "Name?" into name</code><p>Get input and save it.</p></div>
+          <div class="word"><code>show name</code><p>Display a value or a message.</p></div>
+          <div class="word"><code>+ - * / %</code><p>Math operators. <span class="inline-code">+</span> adds numbers or joins two text values.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Choose</h3>
+          <div class="word"><code>if score >= 10</code><p>Start a choice; add <span class="inline-code">else</span> for another path. Close with <span class="inline-code">end</span> or dedent.</p></div>
+          <div class="word"><code>== != &lt; &gt; &lt;= &gt;=</code><p>Compare values: equal, not equal, less, or greater.</p></div>
+          <div class="word"><code>and</code>, <code>or</code>, <code>not</code><p>Combine conditions. Order: <span class="inline-code">not</span>, then <span class="inline-code">and</span>, then <span class="inline-code">or</span>.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Repeat</h3>
+          <div class="word"><code>while score &lt; 10</code><p>Repeat while a condition is true. Close with <span class="inline-code">end</span> or dedent.</p></div>
+          <div class="word"><code>for i from 1 to 10</code><p>Count through a range, including both ends.</p></div>
+          <div class="word"><code>each item in list</code><p>Repeat once for every item in a list.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Lists</h3>
+          <div class="word"><code>nums = [8, 3, 5]</code><p>Make a list. Use <span class="inline-code">[]</span> for an empty list.</p></div>
+          <div class="word"><code>nums[1]</code><p>Read or change an item. Positions start at 1; indexing can be chained, like <span class="inline-code">tree[2][1]</span>.</p></div>
+          <div class="word"><code>add 7 to nums</code><p>Add an item to the end.</p></div>
+          <div class="word"><code>length(value)</code><p>Count list items or text characters. Text can be read one character at a time, like <span class="inline-code">source[1]</span>.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Reusable algorithms</h3>
+          <div class="word"><code>algorithm double(x)</code><p>Name an algorithm and list its inputs.</p></div>
+          <div class="word"><code>return x * 2</code><p>Send an answer back.</p></div>
+          <div class="word"><code>double(5)</code><p>Call it by name with values in parentheses.</p></div>
+          <div class="word"><code>end</code><p>Optionally close the most recently opened if, loop, or algorithm. You can instead dedent; any remaining indentation-closed blocks close at the end of the program.</p></div>
+        </article>
+      </div>
+
+      <div class="rule-note"><strong>Fewer words, same clarity.</strong> Write one command per line. Blank lines and comments starting with <span class="inline-code">#</span> outside quoted text are ignored. Use <span class="inline-code">\"</span>, <span class="inline-code">\\</span>, <span class="inline-code">\n</span>, and <span class="inline-code">\t</span> inside text for a quote, backslash, new line, and tab. Close a block with <span class="inline-code">end</span> or omit it and dedent to the block's opening indentation; any still-open indentation-closed blocks close at the end of the program. Keep indentation consistent when omitting <span class="inline-code">end</span>; nested blocks may use either style.</div>
+
+    <div class="topic-subsection" aria-labelledby="grammar-title">
+      <div class="section-heading">
+        <div class="eyebrow">Core syntax</div>
+        <h2 id="grammar-title">Build a solution step by step</h2>
+        <p>Learn the rules by looking at small, valid programs. Blocks can close with <code class="inline-code">end</code> or by dedenting; use consistent indentation when you omit <code class="inline-code">end</code>.</p>
+      </div>
+
+      <div class="example-list">
+        <article class="example">
+          <h3>1. Store and change values</h3>
+          <p>Use <code class="inline-code">=</code> to save a value. Use <code class="inline-code">+=</code> or <code class="inline-code">-=</code> to update a number. Parentheses come first, then <code class="inline-code">* / %</code>, then <code class="inline-code">+ -</code>; equal-priority operations go left to right.</p>
+          <pre class="example-code"><code>score = 10
+score += 1
+show score
+
+ask "Your name?" into name
+show name
+
+answer = 2 + 3 * 4
+show answer
+answer = (2 + 3) * 4
+show answer</code></pre>
+          <p class="example-output"><strong>Sample input:</strong> Avery<br><strong>Output:</strong> 11<br>Avery<br>14<br>20</p>
+        </article>
+
+        <article class="example">
+          <h3>2. Make a choice</h3>
+          <p>Start with <code class="inline-code">if</code>, optionally add <code class="inline-code">else</code>, then either close with <code class="inline-code">end</code> or dedent to close the choice.</p>
+          <pre class="example-code"><code>score = 12
+if score >= 10
+  show "You win!"
+else
+  show "Try again"
+end</code></pre>
+          <p class="example-output"><strong>Output:</strong> You win!</p>
+        </article>
+
+        <article class="example">
+          <h3>3. Repeat steps</h3>
+          <p>Each loop starts with a short command and can close with <code class="inline-code">end</code> or dedent. A range includes both its first and last number.</p>
+          <pre class="example-code"><code>for i from 1 to 3
+  show i
+end
+
+count = 1
+while count <= 3
+  show count
+  count += 1
+end
+
+numbers = [8, 3, 5]
+each number in numbers
+  show number
+end</code></pre>
+          <p class="example-output"><strong>Output:</strong><br>1<br>2<br>3<br>1<br>2<br>3<br>8<br>3<br>5</p>
+        </article>
+
+        <article class="example">
+          <h3>4. Work with a list</h3>
+          <p>Use square brackets to make a list and a number in brackets to read or change an item. Positions start at 1.</p>
+          <pre class="example-code"><code>numbers = [8, 3, 5]
+show numbers[1]
+numbers[1] = 9
+add 4 to numbers
+show length(numbers)</code></pre>
+          <p class="example-output"><strong>Output:</strong><br>8<br>4</p>
+        </article>
+
+        <article class="example">
+          <h3>5. Name a reusable algorithm</h3>
+          <p>Put inputs in parentheses. <code class="inline-code">return</code> gives back an answer; close the algorithm with <code class="inline-code">end</code> or dedent.</p>
+          <pre class="example-code"><code>algorithm double(x)
+  return x * 2
+end
+
+show double(5)</code></pre>
+          <p class="example-output"><strong>Output:</strong> 10</p>
+        </article>
+
+        <article class="example">
+          <h3>6. Read source text</h3>
+          <p>An interpreter can scan a program one character at a time and collect characters into a list.</p>
+          <pre class="example-code"><code>algorithm characters(source)
+  result = []
+  for i from 1 to length(source)
+    add source[i] to result
+  end
+  return result
+end
+
+show characters("x = 2")</code></pre>
+          <p class="example-output"><strong>Output:</strong> ["x", " ", "=", " ", "2"]</p>
+        </article>
+
+        <article class="example">
+          <h3>7. Store a syntax tree</h3>
+          <p>Lists can contain other lists, so an interpreter can build and update tree-shaped data.</p>
+          <pre class="example-code"><code>tree = ["add", ["number", 2], ["number", 3]]
+tree[2][2] = 5
+show tree[2][2]</code></pre>
+          <p class="example-output"><strong>Output:</strong> 5</p>
+        </article>
+      </div>
+
+      <div class="rule-note"><strong>These are the pieces for a self-hosted interpreter.</strong> Scan source text character by character, store tokens and syntax trees in nested lists, and parse/evaluate them with recursive algorithms. Text and lists have <span class="inline-code">length</span> and indexing; <span class="inline-code">+</span> adds numbers or joins text. Each algorithm call has its own local variables; list arguments are shared, and <span class="inline-code">return</span> exits that call. Equality works for values; order comparisons are for numbers. <span class="inline-code">end</span> closes the nearest open block; a dedent can close it instead.</div>
+    </div>
+
+    <div class="topic-subsection" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div class="eyebrow">Practice patterns</div>
+        <h2 id="examples-title">Competitive programming examples</h2>
+        <p>Use loops, lists, and reusable algorithms to express common problem-solving patterns. Indentation helps readability but is not required.</p>
+      </div>
+
+      <div class="example-list">
+        <article class="example">
+          <h3>Find a value in a list</h3>
+          <p>Return the position of the first matching item, or 0 if it is not found. List positions begin at 1.</p>
+          <pre class="example-code"><code>algorithm find(items, wanted)
+  for i from 1 to length(items)
+    if items[i] == wanted
+      return i
+    end
+  end
+  return 0
+end
+
+numbers = [8, 3, 5]
+show find(numbers, 5)</code></pre>
+          <p class="example-output"><strong>Output:</strong> 3</p>
+        </article>
+
+        <article class="example">
+          <h3>Keep a running total</h3>
+          <p>Visit every number in a list, add it to a total, and display the result.</p>
+          <pre class="example-code"><code>numbers = [4, 7, 2]
+total = 0
+each number in numbers
+  total += number
+end
+show total</code></pre>
+          <p class="example-output"><strong>Output:</strong> 13</p>
+        </article>
+
+        <article class="example">
+          <h3>Sort a list with insertion sort</h3>
+          <p>Nested loops and list updates are enough to describe a sorting algorithm.</p>
+          <pre class="example-code"><code>numbers = [4, 2, 3, 1]
+
+algorithm sort(numbers)
+  for i from 2 to length(numbers)
+    current = numbers[i]
+    j = i - 1
+    while j > 0 and numbers[j] > current
+      numbers[j + 1] = numbers[j]
+      j -= 1
+    end
+    numbers[j + 1] = current
+  end
+  return numbers
+end
+
+show sort(numbers)</code></pre>
+          <p class="example-output"><strong>Output:</strong> [1, 2, 3, 4]</p>
+        </article>
+
+        <article class="example">
+          <h3>Use recursion</h3>
+          <p>An algorithm can call itself to solve a smaller version of the same problem.</p>
+          <pre class="example-code"><code>algorithm factorial(n)
+  if n <= 1
+    return 1
+  end
+  return n * factorial(n - 1)
+end
+show factorial(5)</code></pre>
+          <p class="example-output"><strong>Output:</strong> 120</p>
+        </article>
+
+        <article class="example">
+          <h3>Choose what to display</h3>
+          <p>This version uses explicit <code class="inline-code">end</code> words; the same block can also be closed by dedenting.</p>
+          <pre class="example-code"><code>score = 12
+if score >= 10
+  show "You win!"
+else
+  show "Try again"
+end</code></pre>
+          <p class="example-output"><strong>Output:</strong> You win!</p>
+        </article>
+      </div>
+    </div>
+    </section>
+
+    <section class="section" id="fullstack-web-development" aria-labelledby="fullstack-web-development-title">
+      <div class="section-heading">
+        <div class="eyebrow">02 · Build the experience</div>
+        <h2 id="fullstack-web-development-title">Fullstack Web Development with PlainSpeak</h2>
+        <p>Learn both sides of a web application: plan the interface, layout, and interactions for the frontend, then describe how the backend validates requests, manages data, and responds to clients.</p>
+      </div>
+
+      <h3>Frontend Development</h3>
+      <div class="vocab-grid">
+        <article class="card">
+          <h3>Describe the page</h3>
+          <div class="word"><code>page "Portfolio"</code><p>Name a page or screen.</p></div>
+          <div class="word"><code>section "projects"</code><p>Group related page content, such as a hero, project list, or contact area.</p></div>
+          <div class="word"><code>heading "My work"</code>, <code>text "..."</code><p>Describe the content visitors should see.</p></div>
+          <div class="word"><code>button "See projects"</code><p>Place an action visitors can take.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Describe the experience</h3>
+          <div class="word"><code>on click "See projects"</code><p>Describe what happens after an interaction.</p></div>
+          <div class="word"><code>on submit "contact"</code><p>Describe a form's response, including validation and feedback.</p></div>
+          <div class="word"><code>navigate to "#projects"</code><p>Describe moving to another page or section.</p></div>
+        </article>
+      </div>
+
+      <div class="rule-note"><strong>Frontend conventions are pseudocode.</strong> Words such as <span class="inline-code">page</span>, <span class="inline-code">design</span>, and <span class="inline-code">on click</span> help you plan a site in PlainSpeak; they are not executable commands. Use the plan to guide an implementation in HTML, CSS, and JavaScript.</div>
+
+    <div class="topic-subsection">
+      <div class="section-heading">
+        <div class="eyebrow">Design the experience</div>
+        <p>Plan the visual language of a site before implementation: its layout, colors, typography, responsive behavior, and accessibility.</p>
+      </div>
+
+      <div class="vocab-grid">
+        <article class="card">
+          <h3>Visual direction</h3>
+          <div class="word"><code>palette = [...]</code><p>Choose a small set of colors and describe how they should be used.</p></div>
+          <div class="word"><code>font = "..."</code><p>Describe the typography and tone for headings and body text.</p></div>
+          <div class="word"><code>layout = "..."</code><p>Explain alignment, spacing, and how content is grouped.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Responsive and accessible</h3>
+          <div class="word"><code>on resize</code><p>Describe how the layout changes for different screen sizes.</p></div>
+          <div class="word"><code>text_contrast = "high"</code><p>Keep text readable against its background.</p></div>
+          <div class="word"><code>keyboard_navigation = true</code><p>Make controls usable without a mouse.</p></div>
+        </article>
+      </div>
+
+      <div class="rule-note"><strong>Design intent, not CSS syntax.</strong> Describe how the page should look and adapt; a developer can turn the plan into concrete styles and responsive rules.</div>
+    </div>
+
+    <div class="topic-subsection" aria-labelledby="backend-development-title">
+      <div class="section-heading">
+        <div class="eyebrow">Server-side development</div>
+        <h3 id="backend-development-title">Backend Development with PlainSpeak</h3>
+        <p>Learn how a server receives requests, checks input, works with stored data, and returns a response. PlainSpeak pseudocode helps you map that flow before implementing it in a backend framework.</p>
+      </div>
+
+      <div class="vocab-grid">
+        <article class="card">
+          <h3>Request flow</h3>
+          <div class="word"><code>route "POST /tasks"</code><p>Choose the server action for a request method and path.</p></div>
+          <div class="word"><code>read request.title into title</code><p>Get a value sent by the client.</p></div>
+          <div class="word"><code>respond 201 with task</code><p>Send a result and an HTTP status back to the client.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Safe data handling</h3>
+          <div class="word"><code>if title == ""</code><p>Validate input before storing it.</p></div>
+          <div class="word"><code>add task to tasks</code><p>Represent saving a record to a collection.</p></div>
+          <div class="word"><code>respond 400 with "..."</code><p>Return a clear client error when input is invalid.</p></div>
+        </article>
+      </div>
+
+      <div class="rule-note"><strong>Backend conventions are pseudocode.</strong> Words such as <span class="inline-code">route</span>, <span class="inline-code">read request</span>, and <span class="inline-code">respond</span> describe server behavior; they are not executable core PlainSpeak commands. Use this plan to guide implementation with a server framework and database.</div>
+    </div>
+
+      <article class="example" style="margin-top: 20px">
+        <h3>A fullstack task app</h3>
+        <p>One pseudocode program connects the responsive interface to backend routes, validation, and stored task data.</p>
+        <pre class="example-code"><code>tasks = []
+
+design "Task Board"
+  palette = ["deep green", "warm white", "gold"]
+  font = "friendly sans-serif"
+  text_contrast = "high"
+  keyboard_navigation = true
+end
+
+page "Task Board"
+  title = "My Tasks"
+  section "hero"
+    heading "Plan your day"
+    text "Keep track of what needs to get done."
+  end
+  section "tasks"
+    each task in tasks
+      show task[2]
+    end
+  end
+  form "new-task"
+    ask "Task title?" into title
+  end
+end
+
+style "hero"
+  layout = "two columns"
+  spacing = "generous"
+end
+
+on resize
+  if screen.width &lt; 700
+    layout = "one column"
+  else
+    layout = "two columns"
+  end
+end
+
+on submit "new-task"
+  send request "POST /tasks" with title into response
+  if response.status == 201
+    show "Task saved."
+  else
+    show response.message
+  end
+end
+
+route "POST /tasks"
+  read request.title into title
+  if title == ""
+    respond 400 with "Title is required"
+  else
+    task = [length(tasks) + 1, title]
+    add task to tasks
+    respond 201 with task
+  end
+end
+
+route "GET /tasks"
+  respond 200 with tasks
+end</code></pre>
+        <p class="example-output"><strong>Expected result:</strong> An accessible, responsive task page. Submitting "Plan trip" saves and displays the task; the backend returns 201 [1, "Plan trip"], and GET /tasks returns 200 [[1, "Plan trip"]]. An empty title returns 400 "Title is required".</p>
+        <figure class="output-preview">
+          <img src="fullstack-output.svg" alt="Preview of the Task Board: a responsive page with a Plan your day heading, a Plan trip task, and a form to add another task.">
+          <figcaption>Screenshot-style preview of the expected fullstack output. The code is descriptive pseudocode, so this is a visual mockup rather than a capture of a running app.</figcaption>
+        </figure>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Learn competitive programming and fullstack web development with PlainSpeak.
+  </footer>
+</body>
+</html>
