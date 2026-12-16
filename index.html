@@ -403,8 +403,15 @@
           <h3>Lists</h3>
           <div class="word"><code>nums = [8, 3, 5]</code><p>Make a list. Use <span class="inline-code">[]</span> for an empty list.</p></div>
           <div class="word"><code>nums[1]</code><p>Read or change an item. Positions start at 1; indexing can be chained, like <span class="inline-code">tree[2][1]</span>.</p></div>
-          <div class="word"><code>add 7 to nums</code><p>Add an item to the end.</p></div>
+          <div class="word"><code>nums += 7</code><p>Append one item to the end of a list.</p></div>
           <div class="word"><code>length(value)</code><p>Count list items or text characters. Text can be read one character at a time, like <span class="inline-code">source[1]</span>.</p></div>
+        </article>
+
+        <article class="card">
+          <h3>Maps</h3>
+          <div class="word"><code>person = (name = "Avery", age = 20)</code><p>Store named values in a map.</p></div>
+          <div class="word"><code>person["name"]</code><p>Read or change a value by its key.</p></div>
+          <div class="word"><code>length(person)</code><p>Count the entries in a map.</p></div>
         </article>
 
         <article class="card">
@@ -428,7 +435,7 @@
       <div class="example-list">
         <article class="example">
           <h3>1. Store and change values</h3>
-          <p>Use <code class="inline-code">=</code> to save a value. Use <code class="inline-code">+=</code> or <code class="inline-code">-=</code> to update a number. Parentheses come first, then <code class="inline-code">* / %</code>, then <code class="inline-code">+ -</code>; equal-priority operations go left to right.</p>
+          <p>Use <code class="inline-code">=</code> to save a value. Use <code class="inline-code">+=</code> or <code class="inline-code">-=</code> to update a number; <code class="inline-code">+=</code> also appends one item to a list or joins text. Parentheses come first, then <code class="inline-code">* / %</code>, then <code class="inline-code">+ -</code>; equal-priority operations go left to right.</p>
           <pre class="example-code"><code>score = 10
 score += 1
 show score
@@ -481,13 +488,24 @@ end</code></pre>
           <pre class="example-code"><code>numbers = [8, 3, 5]
 show numbers[1]
 numbers[1] = 9
-add 4 to numbers
+numbers += 4
 show length(numbers)</code></pre>
           <p class="example-output"><strong>Output:</strong><br>8<br>4</p>
         </article>
 
         <article class="example">
-          <h3>5. Name a reusable function</h3>
+          <h3>5. Store named values in a map</h3>
+          <p>Use parentheses with <code class="inline-code">name = value</code> entries. Read or change entries with a text key in square brackets.</p>
+          <pre class="example-code"><code>person = (name = "Avery", age = 20)
+show person["name"]
+person["age"] = 21
+show person["age"]
+show length(person)</code></pre>
+          <p class="example-output"><strong>Output:</strong><br>Avery<br>21<br>2</p>
+        </article>
+
+        <article class="example">
+          <h3>6. Name a reusable function</h3>
           <p>Put inputs in parentheses. <code class="inline-code">return</code> gives back an answer; close the function with <code class="inline-code">end</code> or dedent.</p>
           <pre class="example-code"><code>double(x)
   return x * 2
@@ -498,12 +516,12 @@ show double(5)</code></pre>
         </article>
 
         <article class="example">
-          <h3>6. Read source text</h3>
+          <h3>7. Read source text</h3>
           <p>An interpreter can scan a program one character at a time and collect characters into a list.</p>
           <pre class="example-code"><code>characters(source)
   result = []
   &lt;i,1,length(source)&gt;
-    add source[i] to result
+    result += source[i]
   end
   return result
 end
@@ -513,16 +531,16 @@ show characters("x = 2")</code></pre>
         </article>
 
         <article class="example">
-          <h3>7. Store a syntax tree</h3>
+          <h3>8. Store a syntax tree</h3>
           <p>Lists can contain other lists, so an interpreter can build and update tree-shaped data.</p>
-          <pre class="example-code"><code>tree = ["add", ["number", 2], ["number", 3]]
+          <pre class="example-code"><code>tree = ["sum", ["number", 2], ["number", 3]]
 tree[2][2] = 5
 show tree[2][2]</code></pre>
           <p class="example-output"><strong>Output:</strong> 5</p>
         </article>
       </div>
 
-      <div class="rule-note"><strong>These are the pieces for a self-hosted interpreter.</strong> Scan source text character by character, store tokens and syntax trees in nested lists, and parse/evaluate them with recursive functions. Text and lists have <span class="inline-code">length</span> and indexing; <span class="inline-code">+</span> adds numbers or joins text. Each function call has its own local variables; list arguments are shared, and <span class="inline-code">return</span> exits that call. Equality works for values; order comparisons are for numbers. <span class="inline-code">end</span> closes the nearest open block; a dedent can close it instead.</div>
+      <div class="rule-note"><strong>These are the pieces for a self-hosted interpreter.</strong> Scan source text character by character, store tokens and syntax trees in nested lists or maps, and parse/evaluate them with recursive functions. Text, lists, and maps have <span class="inline-code">length</span>; lists use number positions and maps use text keys. Text and lists can be indexed; <span class="inline-code">+</span> adds numbers or joins text, while <span class="inline-code">+=</span> updates numbers, joins text, or appends one item to a list. Each function call has its own local variables; list arguments are shared, and <span class="inline-code">return</span> exits that call. Equality works for values; order comparisons are for numbers. <span class="inline-code">end</span> closes the nearest open block; a dedent can close it instead.</div>
     </div>
 
     <div class="topic-subsection" aria-labelledby="examples-title">
@@ -616,7 +634,7 @@ end</code></pre>
       <div class="section-heading">
         <div class="eyebrow">02 · Build with Bhasha</div>
         <h2 id="bhasha-studio-title">Bhasha Studio</h2>
-        <p>Write Bhasha functions, work with values and lists, read input, and see program output. The same runner also previews supported page programs.</p>
+        <p>Write Bhasha functions, work with values, lists, and maps, read input, and see program output. The same runner also previews supported page programs.</p>
       </div>
 
       <div class="studio-layout" id="studio-mount" aria-label="Bhasha development environment"></div>
@@ -641,7 +659,7 @@ end</code></pre>
   end
 end</script>
 
-      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, input/output, choices, loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
+      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, maps, input/output, choices, loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
     </section>
 
     <section class="section" id="fullstack-web-development" aria-labelledby="fullstack-web-development-title">
@@ -714,7 +732,7 @@ end</script>
         <article class="card">
           <h3>Safe data handling</h3>
           <div class="word"><code>if title == ""</code><p>Validate input before storing it.</p></div>
-          <div class="word"><code>add task to tasks</code><p>Represent saving a record to a collection.</p></div>
+          <div class="word"><code>tasks += task</code><p>Append a record to a collection.</p></div>
           <div class="word"><code>respond 400 with "..."</code><p>Return a clear client error when input is invalid.</p></div>
         </article>
       </div>
@@ -778,7 +796,7 @@ route "POST /tasks"
     respond 400 with "Title is required"
   else
     task = [length(tasks) + 1, title]
-    add task to tasks
+    tasks += task
     respond 201 with task
   end
 end
@@ -952,8 +970,35 @@ end</code></pre>
           let node;
           if (token.string || typeof token.value === "number") node = { type: "literal", value: token.value };
           else if (token.value === "(") {
-            node = binary(0);
-            if (!tokens[at] || tokens[at++].value !== ")") error("Expected `)`.");
+            let scan = at;
+            let scanDepth = 0;
+            let mapStart = false;
+            for (; scan < tokens.length; scan += 1) {
+              if (tokens[scan].value === "(" || tokens[scan].value === "[") scanDepth += 1;
+              else if (tokens[scan].value === ")" || tokens[scan].value === "]") {
+                if (scanDepth === 0) break;
+                scanDepth -= 1;
+              } else if (tokens[scan].value === "=" && scanDepth === 0) {
+                mapStart = true;
+                break;
+              }
+            }
+            if (mapStart) {
+              const entries = [];
+              while (tokens[at] && tokens[at].value !== ")") {
+                const key = tokens[at++];
+                if (!key || typeof key.value !== "string" || !/^[A-Za-z_]\w*$/.test(key.value)) error("Map keys must be names.");
+                if (!tokens[at] || tokens[at++].value !== "=") error("Use `key=value` in a map.");
+                entries.push({ key: key.value, value: binary(0) });
+                if (tokens[at] && tokens[at].value === ",") at += 1;
+                else if (tokens[at] && tokens[at].value !== ")") error("Expected `,` or `)`.");
+              }
+              if (!tokens[at] || tokens[at++].value !== ")") error("Expected `)`.");
+              node = { type: "map", entries };
+            } else {
+              node = binary(0);
+              if (!tokens[at] || tokens[at++].value !== ")") error("Expected `)`.");
+            }
           } else if (token.value === "[") {
             const items = [];
             while (tokens[at] && tokens[at].value !== "]") {
@@ -1094,10 +1139,6 @@ end</code></pre>
           } else if (command === "ask") {
             if (tokens.length !== 4 || !tokens[1].string || tokens[2].value !== "into" || !/^[A-Za-z_]\w*$/.test(tokens[3].value)) fail(line, 'Use `ask "Prompt" into variable`.');
             statements.push({ type: "ask", prompt: tokens[1].value, variable: tokens[3].value, line: line.line });
-          } else if (command === "add") {
-            const to = tokens.findIndex(token => token.value === "to");
-            if (to < 2 || to !== tokens.length - 2 || !/^[A-Za-z_]\w*$/.test(tokens[to + 1].value)) fail(line, "Use `add value to list`.");
-            statements.push({ type: "add", value: expression(tokens.slice(1, to), line.line), variable: tokens[to + 1].value, line: line.line });
           } else {
             let depth = 0;
             let assignAt = -1;
@@ -1108,7 +1149,7 @@ end</code></pre>
             }
             if (assignAt < 1) fail(line, "Unknown command `" + command + "`.");
             const target = expression(tokens.slice(0, assignAt), line.line);
-            if (target.type !== "variable" && target.type !== "index") fail(line, "Assignment needs a variable or list position.");
+            if (target.type !== "variable" && target.type !== "index") fail(line, "Assignment needs a variable or indexed value.");
             statements.push({ type: "assign", target, operator: tokens[assignAt].value, value: expression(tokens.slice(assignAt + 1), line.line), line: line.line });
           }
         }
@@ -1121,6 +1162,10 @@ end</code></pre>
 
     function formatBhashaValue(value, inList) {
       if (Array.isArray(value)) return "[" + value.map(item => formatBhashaValue(item, true)).join(", ") + "]";
+      if (value instanceof Map) {
+        const entries = Array.from(value.entries()).map(([key, item]) => key + "=" + formatBhashaValue(item, true));
+        return "(" + entries.join(", ") + ")";
+      }
       if (typeof value === "string" && inList) return JSON.stringify(value);
       if (value === null) return "nothing";
       return String(value);
@@ -1145,10 +1190,20 @@ end</code></pre>
       function evaluate(node, local, line, depth) {
         if (node.type === "literal") return node.value;
         if (node.type === "list") return node.items.map(item => evaluate(item, local, line, depth));
+        if (node.type === "map") {
+          const result = new Map();
+          for (const entry of node.entries) result.set(entry.key, evaluate(entry.value, local, line, depth));
+          return result;
+        }
         if (node.type === "variable") return get(node.name, local, line);
         if (node.type === "index") {
           const target = evaluate(node.target, local, line, depth);
           const index = evaluate(node.position, local, line, depth);
+          if (target instanceof Map) {
+            if (typeof index !== "string") throw new Error("Line " + line + ": Map keys must be text.");
+            if (!target.has(index)) throw new Error("Line " + line + ": Map key `" + index + "` does not exist.");
+            return target.get(index);
+          }
           if (!Number.isInteger(index) || index < 1) throw new Error("Line " + line + ": List and text positions start at 1.");
           if (Array.isArray(target) || typeof target === "string") {
             if (index > target.length) throw new Error("Line " + line + ": Position " + index + " is outside the value.");
@@ -1167,8 +1222,22 @@ end</code></pre>
           if (node.operator === "and") return Boolean(left) && Boolean(evaluate(node.right, local, line, depth));
           if (node.operator === "or") return Boolean(left) || Boolean(evaluate(node.right, local, line, depth));
           const right = evaluate(node.right, local, line, depth);
-          if (node.operator === "==") return left === right;
-          if (node.operator === "!=") return left !== right;
+          if (node.operator === "==" || node.operator === "!=") {
+            let equal;
+            if (left instanceof Map && right instanceof Map) {
+              if (left.size !== right.size) equal = false;
+              else {
+                equal = true;
+                for (const [key, value] of left) {
+                  if (!right.has(key) || right.get(key) !== value) {
+                    equal = false;
+                    break;
+                  }
+                }
+              }
+            } else equal = left === right;
+            return node.operator === "==" ? equal : !equal;
+          }
           if (["<", ">", "<=", ">="].includes(node.operator) && (typeof left !== "number" || typeof right !== "number")) throw new Error("Line " + line + ": Order comparisons need numbers.");
           if (node.operator === "+") {
             if (typeof left === "number" && typeof right === "number") return left + right;
@@ -1181,7 +1250,8 @@ end</code></pre>
         if (node.type === "call") {
           const args = node.args.map(argument => evaluate(argument, local, line, depth));
           if (node.name === "length") {
-            if (args.length !== 1 || (!Array.isArray(args[0]) && typeof args[0] !== "string")) throw new Error("Line " + line + ": length needs one list or text value.");
+            if (args.length !== 1 || (!Array.isArray(args[0]) && typeof args[0] !== "string" && !(args[0] instanceof Map))) throw new Error("Line " + line + ": length needs one list, text, or map value.");
+            if (args[0] instanceof Map) return args[0].size;
             return args[0].length;
           }
           const functionDef = functions.get(node.name);
@@ -1203,10 +1273,15 @@ end</code></pre>
           else globals.set(target.name, value);
           return;
         }
-        const list = evaluate(target.target, local, line, 0);
+        const container = evaluate(target.target, local, line, 0);
         const index = evaluate(target.position, local, line, 0);
-        if (!Array.isArray(list) || !Number.isInteger(index) || index < 1 || index > list.length + 1) throw new Error("Line " + line + ": Assignment needs a valid list position.");
-        list[index - 1] = value;
+        if (container instanceof Map) {
+          if (typeof index !== "string") throw new Error("Line " + line + ": Map keys must be text.");
+          container.set(index, value);
+          return;
+        }
+        if (!Array.isArray(container) || !Number.isInteger(index) || index < 1 || index > container.length + 1) throw new Error("Line " + line + ": Assignment needs a valid list position or map key.");
+        container[index - 1] = value;
       }
       function execute(statements, local, depth, inFunction) {
         for (const statement of statements) {
@@ -1219,20 +1294,25 @@ end</code></pre>
             if (statement.operator === "=") assign(statement.target, value, local, statement.line);
             else {
               const current = evaluate(statement.target, local, statement.line, depth);
-              if (typeof current !== "number" || typeof value !== "number") throw new Error("Line " + statement.line + ": `+=` and `-=` need numbers.");
-              assign(statement.target, statement.operator === "+=" ? current + value : current - value, local, statement.line);
+              if (statement.operator === "+=") {
+                if (typeof current === "number" && typeof value === "number") assign(statement.target, current + value, local, statement.line);
+                else if (typeof current === "string" && typeof value === "string") assign(statement.target, current + value, local, statement.line);
+                else if (Array.isArray(current)) {
+                  current.push(value);
+                  assign(statement.target, current, local, statement.line);
+                } else throw new Error("Line " + statement.line + ": `+=` needs numbers, text, or a list.");
+              } else {
+                if (typeof current !== "number" || typeof value !== "number") throw new Error("Line " + statement.line + ": `-=` needs numbers.");
+                assign(statement.target, current - value, local, statement.line);
+              }
             }
           } else if (statement.type === "show") {
             statement.values.forEach(value => output.push(formatBhashaValue(evaluate(value, local, statement.line, depth))));
           } else if (statement.type === "ask") {
-            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for \"" + statement.prompt + "\". Add input in the Studio.");
+            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for \"" + statement.prompt + "\". Provide input in the Studio.");
             output.push(statement.prompt);
             if (local) local.set(statement.variable, input[inputAt++]);
             else globals.set(statement.variable, input[inputAt++]);
-          } else if (statement.type === "add") {
-            const list = get(statement.variable, local, statement.line);
-            if (!Array.isArray(list)) throw new Error("Line " + statement.line + ": `add` needs a list.");
-            list.push(evaluate(statement.value, local, statement.line, depth));
           } else if (statement.type === "if") {
             execute(evaluate(statement.condition, local, statement.line, depth) ? statement.body : statement.alternate, local, depth, inFunction);
           } else if (statement.type === "while") {
@@ -1252,8 +1332,9 @@ end</code></pre>
             }
           } else if (statement.type === "each") {
             const items = evaluate(statement.collection, local, statement.line, depth);
-            if (!Array.isArray(items) && typeof items !== "string") throw new Error("Line " + statement.line + ": `each` needs a list or text.");
-            for (const value of items) {
+            if (!Array.isArray(items) && typeof items !== "string" && !(items instanceof Map)) throw new Error("Line " + statement.line + ": `each` needs a list, text, or map.");
+            const values = items instanceof Map ? items.values() : items;
+            for (const value of values) {
               tick(statement.line);
               if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
               execute(statement.body, local, depth, inFunction);
