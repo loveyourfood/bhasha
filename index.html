@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn competitive programming and fullstack web development with PlainSpeak, readable pseudocode designed to be easier to follow than JavaScript.">
-  <title>PlainSpeak — Competitive programming and fullstack web development</title>
+  <meta name="description" content="Explore PlainSpeak Studio, run interactive PlainSpeak UI programs, and learn competitive programming and fullstack web development.">
+  <title>PlainSpeak — Studio, competitive programming, and fullstack development</title>
   <style>
     :root {
       color-scheme: light;
@@ -205,6 +205,135 @@
       font-size: 0.9rem;
     }
 
+    .studio-layout {
+      overflow: hidden;
+      border: 1px solid #24463d;
+      border-radius: 16px;
+      background: var(--code);
+      color: var(--code-ink);
+      box-shadow: 0 12px 30px rgb(24 51 45 / 10%);
+    }
+
+    .studio-layout .studio-shell { padding: 22px; }
+    .studio-layout h2, .studio-layout h3 { color: var(--code-ink); }
+    .studio-layout h2 { margin-bottom: 6px; font-size: 1.4rem; }
+    .studio-layout h3 { margin-bottom: 8px; font-size: 1rem; }
+    .studio-layout p { color: #b6cdc2; }
+
+    .studio-two-pane {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .studio-editor-panel, .studio-preview-panel {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #31554a;
+      border-radius: 11px;
+      background: #1d3530;
+    }
+
+    .studio-editor-panel > p, .studio-preview-panel > p:first-child {
+      margin: 0 0 9px;
+      color: #a9c5b7;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .studio-label {
+      margin: 0 0 9px;
+      color: #a9c5b7 !important;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .studio-editor-input {
+      display: block;
+      width: 100%;
+      min-height: 270px;
+      resize: vertical;
+      padding: 14px;
+      border: 1px solid #3c5a51;
+      border-radius: 8px;
+      background: #12231f;
+      color: #e6f4eb;
+      font: 0.88rem/1.65 Consolas, "Courier New", monospace;
+      tab-size: 2;
+    }
+
+    .studio-stdin-input { min-height: 76px; }
+
+    .studio-editor-input:focus-visible, .studio-run:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .studio-preview {
+      min-height: 270px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #f5f8f3;
+      color: var(--ink);
+    }
+
+    .studio-preview h2, .studio-preview h3 { color: var(--green-dark); }
+    .studio-preview p { color: var(--muted); }
+    .studio-console-output {
+      margin: 0;
+      color: var(--ink);
+      font: 0.9rem/1.6 Consolas, "Courier New", monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .studio-preview button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-preview button:hover { background: var(--green-dark); }
+    .studio-preview-feedback {
+      min-height: 1.6em;
+      margin: 12px 0 0;
+      color: var(--green-dark) !important;
+      font-weight: 650;
+      white-space: pre-wrap;
+    }
+
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .studio-run {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #18332d;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .studio-status {
+      margin: 0;
+      color: #b6cdc2;
+      font-size: 0.9rem;
+    }
+
+    .studio-error { color: #ffd2ca !important; }
+
     footer {
       padding: 24px 0 38px;
       border-top: 1px solid var(--line);
@@ -218,6 +347,9 @@
       nav { gap: 2px; }
       nav a { padding: 7px 9px; }
       .section { padding: 42px 0; }
+      .studio-two-pane { grid-template-columns: 1fr; }
+      .studio-layout .studio-shell { padding: 14px; }
+      .studio-actions { align-items: flex-start; flex-direction: column; }
     }
 
     .topic-subsection { padding-top: 24px; }
@@ -229,6 +361,7 @@
       <a class="brand" href="#" aria-label="PlainSpeak home">PlainSpeak</a>
       <nav aria-label="Main navigation">
         <a href="#competitive-programming">Competitive Programming</a>
+        <a href="#plainspeak-studio">PlainSpeak Studio</a>
         <a href="#fullstack-web-development">Fullstack Web Development</a>
       </nav>
     </div>
@@ -248,7 +381,7 @@
           <div class="word"><code>score = 10</code><p>Create or change a value. No declaration needed.</p></div>
           <div class="word"><code>score += 1</code>, <code>score -= 1</code><p>Increase or decrease a number.</p></div>
           <div class="word"><code>ask "Name?" into name</code><p>Get input and save it.</p></div>
-          <div class="word"><code>show name</code><p>Display a value or a message.</p></div>
+          <div class="word"><code>show "Total:", total, "First item:", nums[1]</code><p>Display one or more values, one per output line.</p></div>
           <div class="word"><code>+ - * / %</code><p>Math operators. <span class="inline-code">+</span> adds numbers or joins two text values.</p></div>
         </article>
 
@@ -479,9 +612,41 @@ end</code></pre>
     </div>
     </section>
 
+    <section class="section" id="plainspeak-studio" aria-labelledby="plainspeak-studio-title">
+      <div class="section-heading">
+        <div class="eyebrow">02 · Build with PlainSpeak</div>
+        <h2 id="plainspeak-studio-title">PlainSpeak Studio</h2>
+        <p>Write PlainSpeak algorithms, work with values and lists, read input, and see program output. The same runner also previews supported page programs.</p>
+      </div>
+
+      <div class="studio-layout" id="studio-mount" aria-label="PlainSpeak development environment"></div>
+      <script type="text/plain" id="studio-blueprint">page "PlainSpeak Studio"
+  heading "A workspace made in PlainSpeak"
+  text "Edit a small UI program, then run it to see the result."
+  section "studio-columns"
+    section "studio-editor-panel"
+      text "PLAINSPEAK PROGRAM"
+      editor "PlainSpeak program"
+      text "INPUT (one value per line)"
+      stdin
+    end
+    section "studio-preview-panel"
+      text "PREVIEW"
+      preview
+    end
+  end
+  section "studio-actions"
+    button "Run program"
+    output
+  end
+end</script>
+
+      <div class="rule-note"><strong>Run PlainSpeak programs:</strong> The Studio evaluates values, expressions, lists, input/output, choices, loops, and algorithms, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
+    </section>
+
     <section class="section" id="fullstack-web-development" aria-labelledby="fullstack-web-development-title">
       <div class="section-heading">
-        <div class="eyebrow">02 · Build the experience</div>
+        <div class="eyebrow">03 · Build the experience</div>
         <h2 id="fullstack-web-development-title">Fullstack Web Development with PlainSpeak</h2>
         <p>Learn both sides of a web application: plan the interface, layout, and interactions for the frontend, then describe how the backend validates requests, manages data, and responds to clients.</p>
       </div>
@@ -504,7 +669,7 @@ end</code></pre>
         </article>
       </div>
 
-      <div class="rule-note"><strong>Frontend conventions are pseudocode.</strong> Words such as <span class="inline-code">page</span>, <span class="inline-code">design</span>, and <span class="inline-code">on click</span> help you plan a site in PlainSpeak; they are not executable commands. Use the plan to guide an implementation in HTML, CSS, and JavaScript.</div>
+      <div class="rule-note"><strong>Most frontend conventions are planning pseudocode.</strong> The small <a href="#plainspeak-studio">Studio UI subset</a> can be executed in the browser; words such as <span class="inline-code">design</span>, <span class="inline-code">on submit</span>, and <span class="inline-code">navigate to</span> remain descriptive. Use a plan to guide implementation in HTML, CSS, and JavaScript.</div>
 
     <div class="topic-subsection">
       <div class="section-heading">
@@ -559,7 +724,7 @@ end</code></pre>
 
       <article class="example" style="margin-top: 20px">
         <h3>A fullstack task app</h3>
-        <p>One pseudocode program connects the responsive interface to backend routes, validation, and stored task data.</p>
+        <p>This program is a planning sketch for an interface, backend routes, validation, and task data. Its design and server commands are pseudocode, so convert them into executable PlainSpeak statements before running them in Studio.</p>
         <pre class="example-code"><code>tasks = []
 
 design "Task Board"
@@ -621,10 +786,10 @@ end
 route "GET /tasks"
   respond 200 with tasks
 end</code></pre>
-        <p class="example-output"><strong>Expected result:</strong> An accessible, responsive task page. Submitting "Plan trip" saves and displays the task; the backend returns 201 [1, "Plan trip"], and GET /tasks returns 200 [[1, "Plan trip"]]. An empty title returns 400 "Title is required".</p>
+        <p class="example-output"><strong>Intended result:</strong> An accessible, responsive task page. In a real implementation, submitting "Plan trip" saves and displays the task; the backend returns 201 [1, "Plan trip"], and GET /tasks returns 200 [[1, "Plan trip"]]. An empty title returns 400 "Title is required".</p>
         <figure class="output-preview">
           <img src="fullstack-output.svg" alt="Preview of the Task Board: a responsive page with a Plan your day heading, a Plan trip task, and a form to add another task.">
-          <figcaption>Screenshot-style preview of the expected fullstack output. The code is descriptive pseudocode, so this is a visual mockup rather than a capture of a running app.</figcaption>
+          <figcaption>Screenshot-style illustration of the planned app. The route and form commands are pseudocode, not a running server.</figcaption>
         </figure>
       </article>
     </section>
@@ -633,5 +798,594 @@ end</code></pre>
   <footer>
     Learn competitive programming and fullstack web development with PlainSpeak.
   </footer>
+  <script>
+    const starterProgram = [
+      "numbers = [8, 3, 5]",
+      "total = 0",
+      "each number in numbers",
+      "  total += number",
+      "end",
+      'show "Total:", total, "First item:", numbers[1]'
+    ].join("\n");
+
+    function parseUiProgram(source, allowStudioWidgets) {
+      const root = { type: "root", children: [] };
+      const stack = [root];
+      const labels = new Set();
+      const events = [];
+      let pageCount = 0;
+      const lines = source.split(/\r?\n/);
+
+      function fail(line, message) {
+        throw new Error("Line " + line + ": " + message);
+      }
+
+      function quotedValue(line, lineNumber, expression) {
+        const match = line.match(expression);
+        if (!match) fail(lineNumber, "Expected text in double quotes.");
+        try {
+          return JSON.parse(match[1]);
+        } catch {
+          fail(lineNumber, "Invalid quoted text.");
+        }
+      }
+
+      function append(node) {
+        const parent = stack[stack.length - 1];
+        if (parent.type === "click" && node.type !== "show") {
+          fail(node.line, "Only show is supported inside an on click block.");
+        }
+        parent.children.push(node);
+      }
+
+      for (let index = 0; index < lines.length; index += 1) {
+        const sourceLine = lines[index];
+        const line = sourceLine.trim();
+        const lineNumber = index + 1;
+        if (!line || line.startsWith("#")) continue;
+
+        let value;
+        if (line.startsWith("page ")) {
+          if (stack.length !== 1 || pageCount > 0) fail(lineNumber, "Use one page at the top level.");
+          value = quotedValue(line, lineNumber, /^page\s+("(?:\\.|[^"\\])*")$/);
+          pageCount += 1;
+          const node = { type: "page", value, children: [], line: lineNumber };
+          append(node);
+          stack.push(node);
+        } else if (line.startsWith("section ")) {
+          if (stack[stack.length - 1].type !== "page" && stack[stack.length - 1].type !== "section") {
+            fail(lineNumber, "A section must be inside a page or section.");
+          }
+          value = quotedValue(line, lineNumber, /^section\s+("(?:\\.|[^"\\])*")$/);
+          const node = { type: "section", value, children: [], line: lineNumber };
+          append(node);
+          stack.push(node);
+        } else if (line.startsWith("heading ") || line.startsWith("text ") || line.startsWith("button ")) {
+          const type = line.slice(0, line.indexOf(" "));
+          const parentType = stack[stack.length - 1].type;
+          if (parentType !== "page" && parentType !== "section") {
+            fail(lineNumber, type + " must be inside a page or section.");
+          }
+          value = quotedValue(line, lineNumber, new RegExp("^" + type + "\\s+(\"(?:\\\\.|[^\"\\\\])*\")$"));
+          if (type === "button") {
+            if (labels.has(value)) fail(lineNumber, "Button labels must be unique.");
+            labels.add(value);
+          }
+          append({ type, value, line: lineNumber });
+        } else if (line.startsWith("editor ")) {
+          if (!allowStudioWidgets) fail(lineNumber, "editor is only available in the Studio workspace.");
+          value = quotedValue(line, lineNumber, /^editor\s+("(?:\\.|[^"\\])*")$/);
+          append({ type: "editor", value, line: lineNumber });
+        } else if (line === "stdin") {
+          if (!allowStudioWidgets) fail(lineNumber, "stdin is only available in the Studio workspace.");
+          append({ type: "stdin", line: lineNumber });
+        } else if (line === "preview" || line === "output") {
+          if (!allowStudioWidgets) fail(lineNumber, line + " is only available in the Studio workspace.");
+          append({ type: line, line: lineNumber });
+        } else if (line.startsWith("on click ")) {
+          if (stack[stack.length - 1].type !== "page" && stack[stack.length - 1].type !== "section") {
+            fail(lineNumber, "on click must be inside a page or section.");
+          }
+          value = quotedValue(line, lineNumber, /^on click\s+("(?:\\.|[^"\\])*")$/);
+          if (!labels.has(value)) fail(lineNumber, 'No button named "' + value + '" appears before this handler.');
+          if (events.some(event => event.value === value)) fail(lineNumber, "A button can have only one click handler.");
+          const node = { type: "click", value, children: [], line: lineNumber };
+          events.push(node);
+          stack.push(node);
+        } else if (line.startsWith("show ")) {
+          if (stack[stack.length - 1].type !== "click" && stack[stack.length - 1].type !== "page" && stack[stack.length - 1].type !== "section") {
+            fail(lineNumber, "show must be inside a page, section, or on click block.");
+          }
+          value = quotedValue(line, lineNumber, /^show\s+("(?:\\.|[^"\\])*")$/);
+          append({ type: "show", value, line: lineNumber });
+        } else if (line === "end") {
+          if (stack.length === 1) fail(lineNumber, "end has no open block.");
+          stack.pop();
+        } else {
+          fail(lineNumber, "Unknown command.");
+        }
+      }
+
+      if (stack.length !== 1) fail(lines.length, "A block is missing end.");
+      if (pageCount !== 1) fail(1, "Add one page \"Title\" block.");
+      return { type: "ui", page: root.children[0], events };
+    }
+
+    function parseCoreProgram(source) {
+      const lines = source.split(/\r?\n/).map((text, index) => {
+        let quote = false;
+        let escaped = false;
+        let content = "";
+        for (const character of text) {
+          if (character === "#" && !quote) break;
+          content += character;
+          if (escaped) escaped = false;
+          else if (character === "\\" && quote) escaped = true;
+          else if (character === '"') quote = !quote;
+        }
+        return { text: content.trim(), indent: content.match(/^\s*/)[0].replace(/\t/g, "  ").length, line: index + 1 };
+      }).filter(line => line.text).map(line => {
+        line.tokens = [];
+        const pattern = /\s*(("(?:\\.|[^"\\])*")|\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*|==|!=|<=|>=|\+=|-=|[+\-*/%<>=()[\],])/gy;
+        let offset = 0;
+        while (offset < line.text.length) {
+          pattern.lastIndex = offset;
+          const match = pattern.exec(line.text);
+          if (!match) throw new Error("Line " + line.line + ": Invalid token near `" + line.text.slice(offset) + "`.");
+          const raw = match[1];
+          let value = raw;
+          if (match[2]) value = JSON.parse(raw);
+          else if (/^\d/.test(raw)) value = Number(raw);
+          line.tokens.push({ value, raw, string: Boolean(match[2]) });
+          offset = pattern.lastIndex;
+        }
+        return line;
+      });
+
+      function expression(tokens, lineNumber) {
+        let at = 0;
+        const levels = { or: 1, and: 2, "==": 3, "!=": 3, "<": 3, ">": 3, "<=": 3, ">=": 3, "+": 4, "-": 4, "*": 5, "/": 5, "%": 5 };
+        function error(message) { throw new Error("Line " + lineNumber + ": " + message); }
+        function primary() {
+          const token = tokens[at++];
+          if (!token) error("Expected a value.");
+          let node;
+          if (token.string || typeof token.value === "number") node = { type: "literal", value: token.value };
+          else if (token.value === "(") {
+            node = binary(0);
+            if (!tokens[at] || tokens[at++].value !== ")") error("Expected `)`.");
+          } else if (token.value === "[") {
+            const items = [];
+            while (tokens[at] && tokens[at].value !== "]") {
+              items.push(binary(0));
+              if (tokens[at] && tokens[at].value === ",") at += 1;
+              else if (tokens[at] && tokens[at].value !== "]") error("Expected `,` or `]`.");
+            }
+            if (!tokens[at] || tokens[at++].value !== "]") error("Expected `]`.");
+            node = { type: "list", items };
+          } else if (token.value === "not" || token.value === "-") {
+            node = { type: "unary", operator: token.value, value: binary(6) };
+          } else if (typeof token.value === "string" && /^[A-Za-z_]\w*$/.test(token.value)) {
+            if (token.value === "true" || token.value === "false") node = { type: "literal", value: token.value === "true" };
+            else if (tokens[at] && tokens[at].value === "(") {
+              at += 1;
+              const args = [];
+              while (tokens[at] && tokens[at].value !== ")") {
+                args.push(binary(0));
+                if (tokens[at] && tokens[at].value === ",") at += 1;
+                else if (tokens[at] && tokens[at].value !== ")") error("Expected `,` or `)`.");
+              }
+              if (!tokens[at] || tokens[at++].value !== ")") error("Expected `)`.");
+              node = { type: "call", name: token.value, args };
+            } else node = { type: "variable", name: token.value };
+          } else error("Expected a value.");
+          while (tokens[at] && tokens[at].value === "[") {
+            at += 1;
+            const position = binary(0);
+            if (!tokens[at] || tokens[at++].value !== "]") error("Expected `]` after index.");
+            node = { type: "index", target: node, position };
+          }
+          return node;
+        }
+        function binary(minimum) {
+          let left = primary();
+          while (tokens[at] && levels[tokens[at].value] >= minimum) {
+            const operator = tokens[at++].value;
+            left = { type: "binary", operator, left, right: binary(levels[operator] + 1) };
+          }
+          return left;
+        }
+        const result = binary(0);
+        if (at !== tokens.length) error("Unexpected `" + tokens[at].value + "` in expression.");
+        return result;
+      }
+
+      let cursor = 0;
+      function fail(line, message) { throw new Error("Line " + line.line + ": " + message); }
+      function parseBody(parentIndent, stopAtElse) {
+        const next = lines[cursor];
+        if (!next || next.indent <= parentIndent || next.tokens[0].value === "end" || (stopAtElse && next.tokens[0].value === "else")) {
+          if (next && next.tokens[0].value === "end") cursor += 1;
+          return [];
+        }
+        const body = parseSequence(next.indent, stopAtElse, false);
+        if (lines[cursor] && lines[cursor].tokens[0].value === "end") cursor += 1;
+        return body;
+      }
+      function parseSequence(indent, stopAtElse, topLevel) {
+        const statements = [];
+        while (cursor < lines.length) {
+          const line = lines[cursor];
+          const tokens = line.tokens;
+          const command = tokens[0].value;
+          if (command === "end") {
+            if (topLevel) fail(line, "`end` has no open block.");
+            cursor += 1;
+            break;
+          }
+          if (command === "else") {
+            if (!stopAtElse) fail(line, "`else` must follow `if`.");
+            break;
+          }
+          if (line.indent < indent) break;
+          if (line.indent > indent) fail(line, "Unexpected indentation.");
+          cursor += 1;
+          if (command === "if" || command === "while") {
+            const body = parseBody(line.indent, command === "if");
+            let alternate = [];
+            if (command === "if" && lines[cursor] && lines[cursor].tokens[0].value === "else") {
+              const elseLine = lines[cursor++];
+              if (elseLine.indent !== line.indent || elseLine.tokens.length !== 1) fail(elseLine, "Invalid `else` block.");
+              alternate = parseBody(line.indent, false);
+            }
+            statements.push({ type: command, condition: expression(tokens.slice(1), line.line), body, alternate, line: line.line });
+          } else if (command === "for" || command === "each") {
+            const separator = command === "for" ? "from" : "in";
+            if (!tokens[1] || !/^[A-Za-z_]\w*$/.test(tokens[1].value) || !tokens[2] || tokens[2].value !== separator) {
+              fail(line, "Use `" + command + " name " + separator + " ...`.");
+            }
+            if (command === "for") {
+              const to = tokens.findIndex((token, index) => index > 2 && token.value === "to");
+              if (to < 0) fail(line, "Expected `to` in range loop.");
+              statements.push({ type: "for", variable: tokens[1].value, start: expression(tokens.slice(3, to), line.line), finish: expression(tokens.slice(to + 1), line.line), body: parseBody(line.indent, false), line: line.line });
+            } else {
+              statements.push({ type: "each", variable: tokens[1].value, collection: expression(tokens.slice(3), line.line), body: parseBody(line.indent, false), line: line.line });
+            }
+          } else if (command === "algorithm") {
+            if (!topLevel || !tokens[1] || !/^[A-Za-z_]\w*$/.test(tokens[1].value) || !tokens[2] || tokens[2].value !== "(") fail(line, "Declare algorithms at the top level as `algorithm name(inputs)`.");
+            const close = tokens.findIndex((token, index) => index > 2 && token.value === ")");
+            if (close !== tokens.length - 1) fail(line, "Invalid algorithm declaration.");
+            const params = tokens.slice(3, close).filter(token => token.value !== ",").map(token => token.value);
+            if (params.some(name => typeof name !== "string" || !/^[A-Za-z_]\w*$/.test(name)) || new Set(params).size !== params.length) fail(line, "Invalid algorithm input name.");
+            statements.push({ type: "algorithm", name: tokens[1].value, params, body: parseBody(line.indent, false), line: line.line });
+          } else if (command === "show") {
+            const values = [];
+            let start = 1;
+            let depth = 0;
+            for (let index = 1; index <= tokens.length; index += 1) {
+              const value = tokens[index] && tokens[index].value;
+              if (value === "[" || value === "(") depth += 1;
+              else if (value === "]" || value === ")") depth -= 1;
+              if (index === tokens.length || (value === "," && depth === 0)) {
+                if (index === start) fail(line, "`show` needs a value after each comma.");
+                values.push(expression(tokens.slice(start, index), line.line));
+                start = index + 1;
+              }
+            }
+            statements.push({ type: "show", values, line: line.line });
+          } else if (command === "return") {
+            statements.push({ type: command, value: expression(tokens.slice(1), line.line), line: line.line });
+          } else if (command === "ask") {
+            if (tokens.length !== 4 || !tokens[1].string || tokens[2].value !== "into" || !/^[A-Za-z_]\w*$/.test(tokens[3].value)) fail(line, 'Use `ask "Prompt" into variable`.');
+            statements.push({ type: "ask", prompt: tokens[1].value, variable: tokens[3].value, line: line.line });
+          } else if (command === "add") {
+            const to = tokens.findIndex(token => token.value === "to");
+            if (to < 2 || to !== tokens.length - 2 || !/^[A-Za-z_]\w*$/.test(tokens[to + 1].value)) fail(line, "Use `add value to list`.");
+            statements.push({ type: "add", value: expression(tokens.slice(1, to), line.line), variable: tokens[to + 1].value, line: line.line });
+          } else {
+            let depth = 0;
+            let assignAt = -1;
+            for (let index = 0; index < tokens.length; index += 1) {
+              if (tokens[index].value === "[" || tokens[index].value === "(") depth += 1;
+              else if (tokens[index].value === "]" || tokens[index].value === ")") depth -= 1;
+              else if (depth === 0 && ["=", "+=", "-="].includes(tokens[index].value)) { assignAt = index; break; }
+            }
+            if (assignAt < 1) fail(line, "Unknown command `" + command + "`.");
+            const target = expression(tokens.slice(0, assignAt), line.line);
+            if (target.type !== "variable" && target.type !== "index") fail(line, "Assignment needs a variable or list position.");
+            statements.push({ type: "assign", target, operator: tokens[assignAt].value, value: expression(tokens.slice(assignAt + 1), line.line), line: line.line });
+          }
+        }
+        return statements;
+      }
+      const statements = parseSequence(0, false, true);
+      if (cursor < lines.length) fail(lines[cursor], "Unexpected block marker.");
+      return { type: "core", statements };
+    }
+
+    function formatPlainSpeakValue(value, inList) {
+      if (Array.isArray(value)) return "[" + value.map(item => formatPlainSpeakValue(item, true)).join(", ") + "]";
+      if (typeof value === "string" && inList) return JSON.stringify(value);
+      if (value === null) return "nothing";
+      return String(value);
+    }
+
+    function runCoreProgram(program, inputText) {
+      const globals = new Map();
+      const algorithms = new Map();
+      const output = [];
+      const input = inputText === "" ? [] : inputText.split(/\r?\n/);
+      let inputAt = 0;
+      let steps = 0;
+      function tick(line) {
+        steps += 1;
+        if (steps > 50000) throw new Error("Line " + line + ": Program stopped after the 50,000-step safety limit.");
+      }
+      function get(name, local, line) {
+        if (local && local.has(name)) return local.get(name);
+        if (globals.has(name)) return globals.get(name);
+        throw new Error("Line " + line + ": `" + name + "` has no value.");
+      }
+      function evaluate(node, local, line, depth) {
+        if (node.type === "literal") return node.value;
+        if (node.type === "list") return node.items.map(item => evaluate(item, local, line, depth));
+        if (node.type === "variable") return get(node.name, local, line);
+        if (node.type === "index") {
+          const target = evaluate(node.target, local, line, depth);
+          const index = evaluate(node.position, local, line, depth);
+          if (!Number.isInteger(index) || index < 1) throw new Error("Line " + line + ": List and text positions start at 1.");
+          if (Array.isArray(target) || typeof target === "string") {
+            if (index > target.length) throw new Error("Line " + line + ": Position " + index + " is outside the value.");
+            return target[index - 1];
+          }
+          throw new Error("Line " + line + ": Only lists and text can be indexed.");
+        }
+        if (node.type === "unary") {
+          const value = evaluate(node.value, local, line, depth);
+          if (node.operator === "not") return !value;
+          if (typeof value !== "number") throw new Error("Line " + line + ": Unary `-` needs a number.");
+          return -value;
+        }
+        if (node.type === "binary") {
+          const left = evaluate(node.left, local, line, depth);
+          if (node.operator === "and") return Boolean(left) && Boolean(evaluate(node.right, local, line, depth));
+          if (node.operator === "or") return Boolean(left) || Boolean(evaluate(node.right, local, line, depth));
+          const right = evaluate(node.right, local, line, depth);
+          if (node.operator === "==") return left === right;
+          if (node.operator === "!=") return left !== right;
+          if (["<", ">", "<=", ">="].includes(node.operator) && (typeof left !== "number" || typeof right !== "number")) throw new Error("Line " + line + ": Order comparisons need numbers.");
+          if (node.operator === "+") {
+            if (typeof left === "number" && typeof right === "number") return left + right;
+            if (typeof left === "string" && typeof right === "string") return left + right;
+            throw new Error("Line " + line + ": `+` combines two numbers or two text values.");
+          }
+          if (["-", "*", "/", "%"].includes(node.operator) && (typeof left !== "number" || typeof right !== "number")) throw new Error("Line " + line + ": Math operators need numbers.");
+          return ({ "-": () => left - right, "*": () => left * right, "/": () => left / right, "%": () => left % right, "<": () => left < right, ">": () => left > right, "<=": () => left <= right, ">=": () => left >= right })[node.operator]();
+        }
+        if (node.type === "call") {
+          const args = node.args.map(argument => evaluate(argument, local, line, depth));
+          if (node.name === "length") {
+            if (args.length !== 1 || (!Array.isArray(args[0]) && typeof args[0] !== "string")) throw new Error("Line " + line + ": length needs one list or text value.");
+            return args[0].length;
+          }
+          const algorithm = algorithms.get(node.name);
+          if (!algorithm) throw new Error("Line " + line + ": Algorithm `" + node.name + "` is not defined.");
+          if (args.length !== algorithm.params.length) throw new Error("Line " + line + ": `" + node.name + "` expects " + algorithm.params.length + " input(s).");
+          if (depth >= 100) throw new Error("Line " + line + ": Program stopped after the recursion safety limit.");
+          const scope = new Map(algorithm.params.map((name, index) => [name, args[index]]));
+          try { execute(algorithm.body, scope, depth + 1, true); } catch (signal) {
+            if (signal && signal.type === "return") return signal.value;
+            throw signal;
+          }
+          return null;
+        }
+        throw new Error("Line " + line + ": Invalid expression.");
+      }
+      function assign(target, value, local, line) {
+        if (target.type === "variable") {
+          if (local) local.set(target.name, value);
+          else globals.set(target.name, value);
+          return;
+        }
+        const list = evaluate(target.target, local, line, 0);
+        const index = evaluate(target.position, local, line, 0);
+        if (!Array.isArray(list) || !Number.isInteger(index) || index < 1 || index > list.length + 1) throw new Error("Line " + line + ": Assignment needs a valid list position.");
+        list[index - 1] = value;
+      }
+      function execute(statements, local, depth, inAlgorithm) {
+        for (const statement of statements) {
+          tick(statement.line);
+          if (statement.type === "algorithm") {
+            if (algorithms.has(statement.name)) throw new Error("Line " + statement.line + ": Algorithm `" + statement.name + "` is already defined.");
+            algorithms.set(statement.name, statement);
+          } else if (statement.type === "assign") {
+            const value = evaluate(statement.value, local, statement.line, depth);
+            if (statement.operator === "=") assign(statement.target, value, local, statement.line);
+            else {
+              const current = evaluate(statement.target, local, statement.line, depth);
+              if (typeof current !== "number" || typeof value !== "number") throw new Error("Line " + statement.line + ": `+=` and `-=` need numbers.");
+              assign(statement.target, statement.operator === "+=" ? current + value : current - value, local, statement.line);
+            }
+          } else if (statement.type === "show") {
+            statement.values.forEach(value => output.push(formatPlainSpeakValue(evaluate(value, local, statement.line, depth))));
+          } else if (statement.type === "ask") {
+            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for \"" + statement.prompt + "\". Add input in the Studio.");
+            output.push(statement.prompt);
+            if (local) local.set(statement.variable, input[inputAt++]);
+            else globals.set(statement.variable, input[inputAt++]);
+          } else if (statement.type === "add") {
+            const list = get(statement.variable, local, statement.line);
+            if (!Array.isArray(list)) throw new Error("Line " + statement.line + ": `add` needs a list.");
+            list.push(evaluate(statement.value, local, statement.line, depth));
+          } else if (statement.type === "if") {
+            execute(evaluate(statement.condition, local, statement.line, depth) ? statement.body : statement.alternate, local, depth, inAlgorithm);
+          } else if (statement.type === "while") {
+            while (evaluate(statement.condition, local, statement.line, depth)) {
+              tick(statement.line);
+              execute(statement.body, local, depth, inAlgorithm);
+            }
+          } else if (statement.type === "for") {
+            const start = evaluate(statement.start, local, statement.line, depth);
+            const finish = evaluate(statement.finish, local, statement.line, depth);
+            if (!Number.isInteger(start) || !Number.isInteger(finish)) throw new Error("Line " + statement.line + ": Range bounds must be whole numbers.");
+            const step = start <= finish ? 1 : -1;
+            for (let value = start; step > 0 ? value <= finish : value >= finish; value += step) {
+              tick(statement.line);
+              if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
+              execute(statement.body, local, depth, inAlgorithm);
+            }
+          } else if (statement.type === "each") {
+            const items = evaluate(statement.collection, local, statement.line, depth);
+            if (!Array.isArray(items) && typeof items !== "string") throw new Error("Line " + statement.line + ": `each` needs a list or text.");
+            for (const value of items) {
+              tick(statement.line);
+              if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
+              execute(statement.body, local, depth, inAlgorithm);
+            }
+          } else if (statement.type === "return") {
+            if (!inAlgorithm) throw new Error("Line " + statement.line + ": `return` can only be used inside an algorithm.");
+            throw { type: "return", value: evaluate(statement.value, local, statement.line, depth) };
+          }
+        }
+      }
+      execute(program.statements, null, 0, false);
+      return output;
+    }
+
+    function parsePlainSpeak(source, allowStudioWidgets) {
+      const firstLine = source.split(/\r?\n/).map(line => line.trim()).find(line => line && !line.startsWith("#"));
+      if (firstLine && firstLine.startsWith("page ")) return parseUiProgram(source, allowStudioWidgets);
+      return parseCoreProgram(source);
+    }
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function renderPlainSpeak(ast, mount, allowStudioWidgets, onClickOutput) {
+      mount.replaceChildren();
+      const page = makeElement("div", allowStudioWidgets ? "studio-shell" : "studio-preview-page");
+      page.setAttribute("aria-label", ast.page.value);
+      if (!allowStudioWidgets) page.append(makeElement("h2", "", ast.page.value));
+      mount.append(page);
+      const buttons = new Map();
+      let editor;
+      let stdin;
+      let output;
+      let preview;
+      let previewFeedback;
+
+      function renderNode(node, parent) {
+        let element;
+        if (node.type === "page") {
+          node.children.forEach(child => renderNode(child, page));
+          return;
+        }
+        if (node.type === "section") {
+          const sectionClasses = {
+            "studio-columns": "studio-two-pane",
+            "studio-editor-panel": "studio-editor-panel",
+            "studio-preview-panel": "studio-preview-panel",
+            "studio-actions": "studio-actions"
+          };
+          element = makeElement("section", "ps-section " + (sectionClasses[node.value] || ""));
+          element.dataset.section = node.value;
+          node.children.forEach(child => renderNode(child, element));
+        } else if (node.type === "heading") {
+          element = makeElement("h3", "", node.value);
+        } else if (node.type === "text") {
+          element = makeElement("p", "", node.value);
+        } else if (node.type === "show") {
+          element = makeElement("p", "studio-program-output", node.value);
+        } else if (node.type === "button") {
+          element = makeElement("button", "", node.value);
+          element.type = "button";
+          buttons.set(node.value, element);
+        } else if (node.type === "editor") {
+          editor = makeElement("textarea", "studio-editor-input");
+          editor.setAttribute("aria-label", node.value);
+          editor.spellcheck = false;
+          editor.value = starterProgram;
+          element = editor;
+        } else if (node.type === "stdin") {
+          stdin = makeElement("textarea", "studio-editor-input studio-stdin-input");
+          stdin.setAttribute("aria-label", "Program input (one value per line)");
+          stdin.rows = 3;
+          stdin.placeholder = "Optional program input, one value per line";
+          element = stdin;
+        } else if (node.type === "output") {
+          output = makeElement("p", "studio-status", "Ready.");
+          output.setAttribute("role", "status");
+          output.setAttribute("aria-live", "polite");
+          element = output;
+        } else if (node.type === "preview") {
+          preview = makeElement("div", "studio-preview");
+          preview.setAttribute("aria-label", "Program preview");
+          previewFeedback = makeElement("p", "studio-preview-feedback");
+          previewFeedback.setAttribute("role", "status");
+          previewFeedback.setAttribute("aria-live", "polite");
+          preview.append(previewFeedback);
+          element = preview;
+        } else {
+          return;
+        }
+        parent.append(element);
+      }
+
+      renderNode(ast.page, page);
+      if (allowStudioWidgets) {
+        const runButton = buttons.get("Run program");
+        if (!editor || !output || !preview || !runButton) {
+          throw new Error("Studio blueprint needs an editor, preview, output, and Run program button.");
+        }
+        runButton.className = "studio-run";
+        runButton.addEventListener("click", () => {
+          preview.replaceChildren();
+          previewFeedback.textContent = "";
+          try {
+            const program = parsePlainSpeak(editor.value, false);
+            if (program.type === "core") {
+              const results = runCoreProgram(program, stdin ? stdin.value : "");
+              preview.replaceChildren();
+              preview.append(makeElement("pre", "studio-console-output", results.length ? results.join("\n") : "Program completed with no output."));
+              preview.append(previewFeedback);
+              previewFeedback.textContent = "";
+            } else {
+              renderPlainSpeak(program, preview, false, message => {
+                previewFeedback.textContent = message;
+              });
+              preview.append(previewFeedback);
+              previewFeedback.textContent = "";
+            }
+            output.textContent = "Program ran successfully.";
+            output.classList.remove("studio-error");
+          } catch (error) {
+            output.textContent = error instanceof Error ? error.message : "Program stopped unexpectedly.";
+            output.classList.add("studio-error");
+          }
+        });
+      } else {
+        for (const event of ast.events) {
+          const button = buttons.get(event.value);
+          const messages = event.children.map(child => child.value);
+          button.addEventListener("click", () => {
+            if (onClickOutput) onClickOutput(messages.join("\n"));
+          });
+        }
+      }
+    }
+
+    const studioMount = document.getElementById("studio-mount");
+    const studioBlueprint = document.getElementById("studio-blueprint").textContent;
+    try {
+      renderPlainSpeak(parsePlainSpeak(studioBlueprint, true), studioMount, true);
+    } catch (error) {
+      studioMount.textContent = "Could not start PlainSpeak Studio: " + error.message;
+      studioMount.setAttribute("role", "alert");
+    }
+  </script>
 </body>
 </html>
