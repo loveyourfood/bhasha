@@ -380,7 +380,7 @@
           <h3>Values and input/output</h3>
           <div class="word"><code>score = 10</code><p>Create or change a value. No declaration needed.</p></div>
           <div class="word"><code>score += 1</code>, <code>score -= 1</code><p>Increase or decrease a number.</p></div>
-          <div class="word"><code>get name</code><p>Read the next input line and save it as <span class="inline-code">name</span>.</p></div>
+          <div class="word"><code>get name, age</code><p>Read one input line per variable and save each value in order.</p></div>
           <div class="word"><code>show "Total:", total, "First item:", nums[1]</code><p>Display one or more values, one per output line.</p></div>
           <div class="word"><code>+ - * / %</code><p>Math operators. <span class="inline-code">+</span> adds numbers or joins two text values.</p></div>
         </article>
@@ -438,14 +438,15 @@
 score += 1
 show score
 
-get name
+get name, age
 show name
+show age
 
 answer = 2 + 3 * 4
 show answer
 answer = (2 + 3) * 4
 show answer</code></pre>
-          <p class="example-output"><strong>Sample input:</strong> Avery<br><strong>Output:</strong> 11<br>Avery<br>14<br>20</p>
+          <p class="example-output"><strong>Sample input:</strong> Avery<br>20<br><strong>Output:</strong> 11<br>Avery<br>20<br>14<br>20</p>
         </article>
 
         <article class="example">
@@ -1131,8 +1132,20 @@ end</code></pre>
           } else if (command === "return") {
             statements.push({ type: command, value: expression(tokens.slice(1), line.line), line: line.line });
           } else if (command === "get") {
-            if (tokens.length !== 2 || tokens[1].string || !/^[A-Za-z_]\w*$/.test(tokens[1].value)) fail(line, "Use `get variable`.");
-            statements.push({ type: "get", variable: tokens[1].value, line: line.line });
+            const variables = [];
+            let expectingVariable = true;
+            for (let index = 1; index < tokens.length; index += 1) {
+              const token = tokens[index];
+              if (expectingVariable) {
+                if (token.string || !/^[A-Za-z_]\w*$/.test(token.value)) fail(line, "Use `get variable[, variable ...]`.");
+                variables.push(token.value);
+              } else if (token.value !== ",") {
+                fail(line, "Use `get variable[, variable ...]`.");
+              }
+              expectingVariable = !expectingVariable;
+            }
+            if (variables.length === 0 || expectingVariable) fail(line, "Use `get variable[, variable ...]`.");
+            statements.push({ type: "get", variables, line: line.line });
           } else {
             let depth = 0;
             let assignAt = -1;
@@ -1303,10 +1316,13 @@ end</code></pre>
           } else if (statement.type === "show") {
             statement.values.forEach(value => output.push(formatBhashaValue(evaluate(value, local, statement.line, depth))));
           } else if (statement.type === "get") {
-            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for `get " + statement.variable + "`. Provide input in the Studio.");
-            const value = input[inputAt++];
-            if (local) local.set(statement.variable, value);
-            else globals.set(statement.variable, value);
+            if (inputAt + statement.variables.length > input.length) {
+              throw new Error("Line " + statement.line + ": Input needed for `get " + statement.variables.join(", ") + "`. Provide one input line per variable in the Studio.");
+            }
+            const values = input.slice(inputAt, inputAt + statement.variables.length);
+            inputAt += statement.variables.length;
+            const scope = local || globals;
+            statement.variables.forEach((variable, index) => scope.set(variable, values[index]));
           } else if (statement.type === "if") {
             execute(evaluate(statement.condition, local, statement.line, depth) ? statement.body : statement.alternate, local, depth, inFunction);
           } else if (statement.type === "for") {
