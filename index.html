@@ -394,7 +394,7 @@
 
         <article class="card">
           <h3>Repeat</h3>
-          <div class="word"><code>&lt;i,1,10&gt;</code><p>Count through a range, including both ends.</p></div>
+          <div class="word"><code>&lt;from,to,jump&gt;</code><p>Count from a start to an end using an update such as <span class="inline-code">i++</span>, <span class="inline-code">i--</span>, or <span class="inline-code">i += 2</span>. The jump must be a non-zero whole number.</p></div>
         </article>
 
         <article class="card">
@@ -462,8 +462,8 @@ end</code></pre>
 
         <article class="example">
           <h3>3. Repeat steps</h3>
-          <p>A range loop starts with a short command and can close with <code class="inline-code">end</code> or dedent. A range includes both its first and last number.</p>
-          <pre class="example-code"><code>&lt;i,1,3&gt;
+          <p>A range loop starts at <code class="inline-code">from</code>, moves toward <code class="inline-code">to</code>, and updates its counter with <code class="inline-code">jump</code> (for example, <code class="inline-code">i++</code> or <code class="inline-code">i += 2</code>). The jump must be a non-zero whole number; the end is included when reached exactly.</p>
+          <pre class="example-code"><code>&lt;1,3,i++&gt;
   show i
 end</code></pre>
           <p class="example-output"><strong>Output:</strong><br>1<br>2<br>3</p>
@@ -507,7 +507,7 @@ show double(5)</code></pre>
           <p>An interpreter can scan a program one character at a time and collect characters into a list.</p>
           <pre class="example-code"><code>characters(source)
   result = []
-  &lt;i,1,length(source)&gt;
+  &lt;1,length(source),i++&gt;
     result += source[i]
   end
   return result
@@ -542,7 +542,7 @@ show tree[2][2]</code></pre>
           <h3>Find a value in a list</h3>
           <p>Return the position of the first matching item, or 0 if it is not found. List positions begin at 1.</p>
           <pre class="example-code"><code>find(items, wanted)
-  &lt;i,1,length(items)&gt;
+  &lt;1,length(items),i++&gt;
     if items[i] == wanted
       return i
     end
@@ -560,7 +560,7 @@ show find(numbers, 5)</code></pre>
           <p>Visit every number in a list, add it to a total, and display the result.</p>
           <pre class="example-code"><code>numbers = [4, 7, 2]
 total = 0
-&lt;index,1,length(numbers)&gt;
+&lt;1,length(numbers),index++&gt;
   total += numbers[index]
 end
 show total</code></pre>
@@ -574,8 +574,8 @@ show total</code></pre>
 n = length(numbers)
 
 sort(numbers)
-  &lt;i,1,n - 1&gt;
-    &lt;j,1,n - i&gt;
+  &lt;1,n - 1,i++&gt;
+    &lt;1,n - i,j++&gt;
       if numbers[j] > numbers[j + 1]
         temp = numbers[j]
         numbers[j] = numbers[j + 1]
@@ -747,7 +747,7 @@ page "Task Board"
     text "Keep track of what needs to get done."
   end
   section "tasks"
-    &lt;taskIndex,1,length(tasks)&gt;
+    &lt;1,length(tasks),taskIndex++&gt;
       show tasks[taskIndex][2]
     end
   end
@@ -808,7 +808,7 @@ end</code></pre>
     const starterProgram = [
       "numbers = [8, 3, 5]",
       "total = 0",
-      "<index,1,length(numbers)>",
+      "<1,length(numbers),index++>",
       "  total += numbers[index]",
       "end",
       'show "Total:", total, "First item:", numbers[1]'
@@ -1073,25 +1073,37 @@ end</code></pre>
             }
             statements.push({ type: command, condition: expression(tokens.slice(1), line.line), body, alternate, line: line.line });
           } else if (command === "<") {
-            const close = tokens.findIndex((token, index) => index > 1 && token.value === ">");
-            if (close !== tokens.length - 1) fail(line, "Invalid range loop.");
-            if (!tokens[1] || !/^[A-Za-z_]\w*$/.test(tokens[1].value) || tokens[2]?.value !== ",") fail(line, "Use `<variable,start,finish>`.");
+            const close = tokens.length - 1;
+            if (!tokens[close] || tokens[close].value !== ">") fail(line, "Invalid range loop.");
+            const separators = [];
             let depth = 0;
-            let middle = -1;
-            for (let index = 3; index < close; index += 1) {
+            for (let index = 1; index < close; index += 1) {
               if (tokens[index].value === "(" || tokens[index].value === "[") depth += 1;
               else if (tokens[index].value === ")" || tokens[index].value === "]") depth -= 1;
-              else if (tokens[index].value === "," && depth === 0) {
-                middle = index;
-                break;
-              }
+              else if (tokens[index].value === "," && depth === 0) separators.push(index);
             }
-            if (middle < 0) fail(line, "Use `<variable,start,finish>`.");
+            if (separators.length !== 2) fail(line, "Use `<from,to,jump>`.");
+            const jumpTokens = tokens.slice(separators[1] + 1, close);
+            const variableToken = jumpTokens[0];
+            if (!variableToken || variableToken.string || !/^[A-Za-z_]\w*$/.test(variableToken.value)) {
+              fail(line, "Jump must update a loop variable, such as `i++` or `i += 2`.");
+            }
+            let jump;
+            if (jumpTokens.length === 3 && jumpTokens[1].value === "+" && jumpTokens[2].value === "+") {
+              jump = { operator: "++" };
+            } else if (jumpTokens.length === 3 && jumpTokens[1].value === "-" && jumpTokens[2].value === "-") {
+              jump = { operator: "--" };
+            } else if (jumpTokens.length > 2 && (jumpTokens[1].value === "+=" || jumpTokens[1].value === "-=")) {
+              jump = { operator: jumpTokens[1].value, value: expression(jumpTokens.slice(2), line.line) };
+            } else {
+              fail(line, "Jump must use `i++`, `i--`, `i += value`, or `i -= value`.");
+            }
             statements.push({
               type: "for",
-              variable: tokens[1].value,
-              start: expression(tokens.slice(3, middle), line.line),
-              finish: expression(tokens.slice(middle + 1, close), line.line),
+              variable: variableToken.value,
+              start: expression(tokens.slice(1, separators[0]), line.line),
+              finish: expression(tokens.slice(separators[0] + 1, separators[1]), line.line),
+              jump,
               body: parseBody(line.indent, false),
               line: line.line
             });
@@ -1301,10 +1313,20 @@ end</code></pre>
             const start = evaluate(statement.start, local, statement.line, depth);
             const finish = evaluate(statement.finish, local, statement.line, depth);
             if (!Number.isInteger(start) || !Number.isInteger(finish)) throw new Error("Line " + statement.line + ": Range bounds must be whole numbers.");
-            const step = start <= finish ? 1 : -1;
+            const scope = local || globals;
+            scope.set(statement.variable, start);
+            let step;
+            if (statement.jump.operator === "++") step = 1;
+            else if (statement.jump.operator === "--") step = -1;
+            else {
+              const amount = evaluate(statement.jump.value, local, statement.line, depth);
+              if (!Number.isInteger(amount)) throw new Error("Line " + statement.line + ": Jump must be a whole number.");
+              step = statement.jump.operator === "+=" ? amount : -amount;
+            }
+            if (step === 0) throw new Error("Line " + statement.line + ": Jump cannot be zero.");
             for (let value = start; step > 0 ? value <= finish : value >= finish; value += step) {
               tick(statement.line);
-              if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
+              scope.set(statement.variable, value);
               execute(statement.body, local, depth, inFunction);
             }
           } else if (statement.type === "return") {
