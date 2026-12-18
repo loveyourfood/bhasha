@@ -380,7 +380,7 @@
           <h3>Values and input/output</h3>
           <div class="word"><code>score = 10</code><p>Create or change a value. No declaration needed.</p></div>
           <div class="word"><code>score += 1</code>, <code>score -= 1</code><p>Increase or decrease a number.</p></div>
-          <div class="word"><code>ask "Name?" into name</code><p>Get input and save it.</p></div>
+          <div class="word"><code>get name</code><p>Read the next input line and save it as <span class="inline-code">name</span>.</p></div>
           <div class="word"><code>show "Total:", total, "First item:", nums[1]</code><p>Display one or more values, one per output line.</p></div>
           <div class="word"><code>+ - * / %</code><p>Math operators. <span class="inline-code">+</span> adds numbers or joins two text values.</p></div>
         </article>
@@ -438,7 +438,7 @@
 score += 1
 show score
 
-ask "Your name?" into name
+get name
 show name
 
 answer = 2 + 3 * 4
@@ -752,7 +752,7 @@ page "Task Board"
     end
   end
   form "new-task"
-    ask "Task title?" into title
+    get title
   end
 end
 
@@ -1118,9 +1118,9 @@ end</code></pre>
             statements.push({ type: "show", values, line: line.line });
           } else if (command === "return") {
             statements.push({ type: command, value: expression(tokens.slice(1), line.line), line: line.line });
-          } else if (command === "ask") {
-            if (tokens.length !== 4 || !tokens[1].string || tokens[2].value !== "into" || !/^[A-Za-z_]\w*$/.test(tokens[3].value)) fail(line, 'Use `ask "Prompt" into variable`.');
-            statements.push({ type: "ask", prompt: tokens[1].value, variable: tokens[3].value, line: line.line });
+          } else if (command === "get") {
+            if (tokens.length !== 2 || tokens[1].string || !/^[A-Za-z_]\w*$/.test(tokens[1].value)) fail(line, "Use `get variable`.");
+            statements.push({ type: "get", variable: tokens[1].value, line: line.line });
           } else {
             let depth = 0;
             let assignAt = -1;
@@ -1290,11 +1290,11 @@ end</code></pre>
             }
           } else if (statement.type === "show") {
             statement.values.forEach(value => output.push(formatBhashaValue(evaluate(value, local, statement.line, depth))));
-          } else if (statement.type === "ask") {
-            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for \"" + statement.prompt + "\". Provide input in the Studio.");
-            output.push(statement.prompt);
-            if (local) local.set(statement.variable, input[inputAt++]);
-            else globals.set(statement.variable, input[inputAt++]);
+          } else if (statement.type === "get") {
+            if (inputAt >= input.length) throw new Error("Line " + statement.line + ": Input needed for `get " + statement.variable + "`. Provide input in the Studio.");
+            const value = input[inputAt++];
+            if (local) local.set(statement.variable, value);
+            else globals.set(statement.variable, value);
           } else if (statement.type === "if") {
             execute(evaluate(statement.condition, local, statement.line, depth) ? statement.body : statement.alternate, local, depth, inFunction);
           } else if (statement.type === "for") {
