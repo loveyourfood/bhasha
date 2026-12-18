@@ -389,7 +389,7 @@
           <h3>Choose</h3>
           <div class="word"><code>if score >= 10</code><p>Start a choice; add <span class="inline-code">else</span> for another path. Close with <span class="inline-code">end</span> or dedent.</p></div>
           <div class="word"><code>== != &lt; &gt; &lt;= &gt;=</code><p>Compare values: equal, not equal, less, or greater.</p></div>
-          <div class="word"><code>and</code>, <code>or</code>, <code>not</code><p>Combine conditions. Order: <span class="inline-code">not</span>, then <span class="inline-code">and</span>, then <span class="inline-code">or</span>.</p></div>
+          <div class="word"><code>and</code>, <code>or</code><p>Combine conditions. <span class="inline-code">and</span> takes precedence over <span class="inline-code">or</span>.</p></div>
         </article>
 
         <article class="card">
@@ -997,7 +997,7 @@ end</code></pre>
             }
             if (!tokens[at] || tokens[at++].value !== "]") error("Expected `]`.");
             node = { type: "list", items };
-          } else if (token.value === "not" || token.value === "-") {
+          } else if (token.value === "-") {
             node = { type: "unary", operator: token.value, value: binary(6) };
           } else if (typeof token.value === "string" && /^[A-Za-z_]\w*$/.test(token.value)) {
             if (token.value === "true" || token.value === "false") node = { type: "literal", value: token.value === "true" };
@@ -1220,7 +1220,6 @@ end</code></pre>
         }
         if (node.type === "unary") {
           const value = evaluate(node.value, local, line, depth);
-          if (node.operator === "not") return !value;
           if (typeof value !== "number") throw new Error("Line " + line + ": Unary `-` needs a number.");
           return -value;
         }
