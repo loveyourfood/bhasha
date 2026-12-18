@@ -395,6 +395,7 @@
         <article class="card">
           <h3>Repeat</h3>
           <div class="word"><code>&lt;from,to,jump&gt;</code><p>Count from a start to an end using an update such as <span class="inline-code">i++</span>, <span class="inline-code">i--</span>, or <span class="inline-code">i += 2</span>. The jump must be a non-zero whole number.</p></div>
+          <div class="word"><code>each item in items</code><p>Repeat once for every item in a list or character in text.</p></div>
         </article>
 
         <article class="card">
@@ -417,7 +418,7 @@
           <div class="word"><code>double(x)</code><p>Name a function and list its inputs.</p></div>
           <div class="word"><code>return x * 2</code><p>Send an answer back.</p></div>
           <div class="word"><code>double(5)</code><p>Call it by name with values in parentheses.</p></div>
-          <div class="word"><code>end</code><p>Optionally close the most recently opened if, range loop, or function. You can instead dedent; any remaining indentation-closed blocks close at the end of the program.</p></div>
+          <div class="word"><code>end</code><p>Optionally close the most recently opened if, loop, or function. You can instead dedent; any remaining indentation-closed blocks close at the end of the program.</p></div>
         </article>
       </div>
 
@@ -471,7 +472,17 @@ end</code></pre>
         </article>
 
         <article class="example">
-          <h3>4. Work with a list</h3>
+          <h3>4. Repeat for each item</h3>
+          <p>Use <code class="inline-code">each item in list</code> to visit every list item in order. With text, it visits one character at a time.</p>
+          <pre class="example-code"><code>fruits = ["pear", "plum", "fig"]
+each fruit in fruits
+  show fruit
+end</code></pre>
+          <p class="example-output"><strong>Output:</strong><br>pear<br>plum<br>fig</p>
+        </article>
+
+        <article class="example">
+          <h3>5. Work with a list</h3>
           <p>Use square brackets to make a list and a number in brackets to read or change an item. Positions start at 1.</p>
           <pre class="example-code"><code>numbers = [8, 3, 5]
 show numbers[1]
@@ -482,7 +493,7 @@ show length(numbers)</code></pre>
         </article>
 
         <article class="example">
-          <h3>5. Store named values in a map</h3>
+          <h3>6. Store named values in a map</h3>
           <p>Use parentheses with <code class="inline-code">name = value</code> entries. Read or change entries with a text key in square brackets.</p>
           <pre class="example-code"><code>person = (name = "Avery", age = 20)
 show person["name"]
@@ -493,7 +504,7 @@ show length(person)</code></pre>
         </article>
 
         <article class="example">
-          <h3>6. Name a reusable function</h3>
+          <h3>7. Name a reusable function</h3>
           <p>Put inputs in parentheses. <code class="inline-code">return</code> gives back an answer; close the function with <code class="inline-code">end</code> or dedent.</p>
           <pre class="example-code"><code>double(x)
   return x * 2
@@ -504,7 +515,7 @@ show double(5)</code></pre>
         </article>
 
         <article class="example">
-          <h3>7. Read source text</h3>
+          <h3>8. Read source text</h3>
           <p>An interpreter can scan a program one character at a time and collect characters into a list.</p>
           <pre class="example-code"><code>characters(source)
   result = []
@@ -519,7 +530,7 @@ show characters("x = 2")</code></pre>
         </article>
 
         <article class="example">
-          <h3>8. Store a syntax tree</h3>
+          <h3>9. Store a syntax tree</h3>
           <p>Lists can contain other lists, so an interpreter can build and update tree-shaped data.</p>
           <pre class="example-code"><code>tree = ["sum", ["number", 2], ["number", 3]]
 tree[2][2] = 5
@@ -558,11 +569,11 @@ show find(numbers, 5)</code></pre>
 
         <article class="example">
           <h3>Keep a running total</h3>
-          <p>Visit every number in a list, add it to a total, and display the result.</p>
+          <p>Visit every number in a list with <code class="inline-code">each</code>, add it to a total, and display the result.</p>
           <pre class="example-code"><code>numbers = [4, 7, 2]
 total = 0
-&lt;1,length(numbers),index++&gt;
-  total += numbers[index]
+each number in numbers
+  total += number
 end
 show total</code></pre>
           <p class="example-output"><strong>Output:</strong> 13</p>
@@ -648,7 +659,7 @@ end</code></pre>
   end
 end</script>
 
-      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, maps, input/output, choices, range loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
+      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, maps, input/output, choices, range loops, <span class="inline-code">each</span> loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
     </section>
 
     <section class="section" id="fullstack-web-development" aria-labelledby="fullstack-web-development-title">
@@ -1073,6 +1084,18 @@ end</code></pre>
               alternate = parseBody(line.indent, false);
             }
             statements.push({ type: command, condition: expression(tokens.slice(1), line.line), body, alternate, line: line.line });
+          } else if (command === "each") {
+            const variable = tokens[1];
+            if (!variable || variable.string || !/^[A-Za-z_]\w*$/.test(variable.value) || !tokens[2] || tokens[2].value !== "in" || tokens.length < 4) {
+              fail(line, "Use `each variable in collection`.");
+            }
+            statements.push({
+              type: "each",
+              variable: variable.value,
+              collection: expression(tokens.slice(3), line.line),
+              body: parseBody(line.indent, false),
+              line: line.line
+            });
           } else if (command === "<") {
             const close = tokens.length - 1;
             if (!tokens[close] || tokens[close].value !== ">") fail(line, "Invalid range loop.");
@@ -1340,6 +1363,17 @@ end</code></pre>
             }
             if (step === 0) throw new Error("Line " + statement.line + ": Jump cannot be zero.");
             for (let value = start; step > 0 ? value <= finish : value >= finish; value += step) {
+              tick(statement.line);
+              scope.set(statement.variable, value);
+              execute(statement.body, local, depth, inFunction);
+            }
+          } else if (statement.type === "each") {
+            const collection = evaluate(statement.collection, local, statement.line, depth);
+            if (!Array.isArray(collection) && typeof collection !== "string") {
+              throw new Error("Line " + statement.line + ": `each` needs a list or text value.");
+            }
+            const scope = local || globals;
+            for (const value of Array.from(collection)) {
               tick(statement.line);
               scope.set(statement.variable, value);
               execute(statement.body, local, depth, inFunction);
