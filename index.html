@@ -394,9 +394,7 @@
 
         <article class="card">
           <h3>Repeat</h3>
-          <div class="word"><code>while score &lt; 10</code><p>Repeat while a condition is true. Close with <span class="inline-code">end</span> or dedent.</p></div>
           <div class="word"><code>&lt;i,1,10&gt;</code><p>Count through a range, including both ends.</p></div>
-          <div class="word"><code>each item in list</code><p>Repeat once for every item in a list.</p></div>
         </article>
 
         <article class="card">
@@ -419,7 +417,7 @@
           <div class="word"><code>double(x)</code><p>Name a function and list its inputs.</p></div>
           <div class="word"><code>return x * 2</code><p>Send an answer back.</p></div>
           <div class="word"><code>double(5)</code><p>Call it by name with values in parentheses.</p></div>
-          <div class="word"><code>end</code><p>Optionally close the most recently opened if, loop, or function. You can instead dedent; any remaining indentation-closed blocks close at the end of the program.</p></div>
+          <div class="word"><code>end</code><p>Optionally close the most recently opened if, range loop, or function. You can instead dedent; any remaining indentation-closed blocks close at the end of the program.</p></div>
         </article>
       </div>
 
@@ -464,22 +462,11 @@ end</code></pre>
 
         <article class="example">
           <h3>3. Repeat steps</h3>
-          <p>Each loop starts with a short command and can close with <code class="inline-code">end</code> or dedent. A range includes both its first and last number.</p>
+          <p>A range loop starts with a short command and can close with <code class="inline-code">end</code> or dedent. A range includes both its first and last number.</p>
           <pre class="example-code"><code>&lt;i,1,3&gt;
   show i
-end
-
-count = 1
-while count <= 3
-  show count
-  count += 1
-end
-
-numbers = [8, 3, 5]
-each number in numbers
-  show number
 end</code></pre>
-          <p class="example-output"><strong>Output:</strong><br>1<br>2<br>3<br>1<br>2<br>3<br>8<br>3<br>5</p>
+          <p class="example-output"><strong>Output:</strong><br>1<br>2<br>3</p>
         </article>
 
         <article class="example">
@@ -547,7 +534,7 @@ show tree[2][2]</code></pre>
       <div class="section-heading">
         <div class="eyebrow">Practice patterns</div>
         <h2 id="examples-title">Competitive programming examples</h2>
-        <p>Use loops, lists, and reusable functions to express common problem-solving patterns. Indentation helps readability but is not required.</p>
+        <p>Use range loops, lists, and reusable functions to express common problem-solving patterns. Indentation helps readability but is not required.</p>
       </div>
 
       <div class="example-list">
@@ -573,27 +560,28 @@ show find(numbers, 5)</code></pre>
           <p>Visit every number in a list, add it to a total, and display the result.</p>
           <pre class="example-code"><code>numbers = [4, 7, 2]
 total = 0
-each number in numbers
-  total += number
+&lt;index,1,length(numbers)&gt;
+  total += numbers[index]
 end
 show total</code></pre>
           <p class="example-output"><strong>Output:</strong> 13</p>
         </article>
 
         <article class="example">
-          <h3>Sort a list with insertion sort</h3>
-          <p>Nested loops and list updates are enough to describe a sorting function.</p>
+          <h3>Sort a list with bubble sort</h3>
+          <p>Nested range loops and list updates are enough to describe a sorting function.</p>
           <pre class="example-code"><code>numbers = [4, 2, 3, 1]
+n = length(numbers)
 
 sort(numbers)
-  &lt;i,2,length(numbers)&gt;
-    current = numbers[i]
-    j = i - 1
-    while j > 0 and numbers[j] > current
-      numbers[j + 1] = numbers[j]
-      j -= 1
+  &lt;i,1,n - 1&gt;
+    &lt;j,1,n - i&gt;
+      if numbers[j] > numbers[j + 1]
+        temp = numbers[j]
+        numbers[j] = numbers[j + 1]
+        numbers[j + 1] = temp
+      end
     end
-    numbers[j + 1] = current
   end
   return numbers
 end
@@ -659,7 +647,7 @@ end</code></pre>
   end
 end</script>
 
-      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, maps, input/output, choices, loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
+      <div class="rule-note"><strong>Run Bhasha programs:</strong> The Studio evaluates values, expressions, lists, maps, input/output, choices, range loops, and functions, including recursion. Its input box supplies one value per line. Supported page programs can also use <span class="inline-code">page</span>, <span class="inline-code">section</span>, <span class="inline-code">heading</span>, <span class="inline-code">text</span>, <span class="inline-code">button</span>, and <span class="inline-code">on click</span>. Fullstack planning commands such as <span class="inline-code">route</span> and <span class="inline-code">send request</span> are not executable statements.</div>
     </section>
 
     <section class="section" id="fullstack-web-development" aria-labelledby="fullstack-web-development-title">
@@ -759,8 +747,8 @@ page "Task Board"
     text "Keep track of what needs to get done."
   end
   section "tasks"
-    each task in tasks
-      show task[2]
+    &lt;taskIndex,1,length(tasks)&gt;
+      show tasks[taskIndex][2]
     end
   end
   form "new-task"
@@ -820,8 +808,8 @@ end</code></pre>
     const starterProgram = [
       "numbers = [8, 3, 5]",
       "total = 0",
-      "each number in numbers",
-      "  total += number",
+      "<index,1,length(numbers)>",
+      "  total += numbers[index]",
       "end",
       'show "Total:", total, "First item:", numbers[1]'
     ].join("\n");
@@ -1075,7 +1063,7 @@ end</code></pre>
           if (line.indent < indent) break;
           if (line.indent > indent) fail(line, "Unexpected indentation.");
           cursor += 1;
-          if (command === "if" || command === "while") {
+          if (command === "if") {
             const body = parseBody(line.indent, command === "if");
             let alternate = [];
             if (command === "if" && lines[cursor] && lines[cursor].tokens[0].value === "else") {
@@ -1107,12 +1095,6 @@ end</code></pre>
               body: parseBody(line.indent, false),
               line: line.line
             });
-          } else if (command === "each") {
-            const separator = "in";
-            if (!tokens[1] || !/^[A-Za-z_]\w*$/.test(tokens[1].value) || !tokens[2] || tokens[2].value !== separator) {
-              fail(line, "Use `each name in ...`.");
-            }
-            statements.push({ type: "each", variable: tokens[1].value, collection: expression(tokens.slice(3), line.line), body: parseBody(line.indent, false), line: line.line });
           } else if (topLevel && /^[A-Za-z_]\w*$/.test(command) && tokens[1] && tokens[1].value === "(") {
             const close = tokens.findIndex((token, index) => index > 1 && token.value === ")");
             if (close !== tokens.length - 1) fail(line, "Invalid function declaration.");
@@ -1315,26 +1297,12 @@ end</code></pre>
             else globals.set(statement.variable, input[inputAt++]);
           } else if (statement.type === "if") {
             execute(evaluate(statement.condition, local, statement.line, depth) ? statement.body : statement.alternate, local, depth, inFunction);
-          } else if (statement.type === "while") {
-            while (evaluate(statement.condition, local, statement.line, depth)) {
-              tick(statement.line);
-              execute(statement.body, local, depth, inFunction);
-            }
           } else if (statement.type === "for") {
             const start = evaluate(statement.start, local, statement.line, depth);
             const finish = evaluate(statement.finish, local, statement.line, depth);
             if (!Number.isInteger(start) || !Number.isInteger(finish)) throw new Error("Line " + statement.line + ": Range bounds must be whole numbers.");
             const step = start <= finish ? 1 : -1;
             for (let value = start; step > 0 ? value <= finish : value >= finish; value += step) {
-              tick(statement.line);
-              if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
-              execute(statement.body, local, depth, inFunction);
-            }
-          } else if (statement.type === "each") {
-            const items = evaluate(statement.collection, local, statement.line, depth);
-            if (!Array.isArray(items) && typeof items !== "string" && !(items instanceof Map)) throw new Error("Line " + statement.line + ": `each` needs a list, text, or map.");
-            const values = items instanceof Map ? items.values() : items;
-            for (const value of values) {
               tick(statement.line);
               if (local) local.set(statement.variable, value); else globals.set(statement.variable, value);
               execute(statement.body, local, depth, inFunction);
